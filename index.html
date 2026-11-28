@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1a33">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pengu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pengu's Glacier Walk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="fade"></div>
+
+<!-- loading -->
+<div id="loading" class="screen">
+  <div class="penguin-spin">🐧</div>
+  <p id="loadMsg">Warming up the glacier…</p>
+  <div class="bar"><i id="loadBar"></i></div>
+</div>
+
+<!-- title / start -->
+<div id="start" class="screen hidden">
+  <div class="title-card">
+    <div class="eyebrow">Happy 2nd Anniversary</div>
+    <h1>Pengu's<br>Glacier Walk</h1>
+    <p class="sub"><span id="reasonCount">112</span> reasons I love you, <span id="herName">Lawanya</span>.</p>
+    <div class="row">
+      <button id="btnStart" class="btn primary">Start walking</button>
+      <button id="btnContinue" class="btn hidden">Continue</button>
+    </div>
+    <div class="note hidden" id="introNote"><span class="tape"></span><p id="introText"></p><span class="note-heart">♥</span></div>
+    <div class="help">
+      <span class="desktop-only"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows walk &nbsp;·&nbsp; <kbd>Shift</kbd> run &nbsp;·&nbsp; <kbd>Space</kbd> hop &nbsp;·&nbsp; <kbd>Enter</kbd> interact &nbsp;·&nbsp; <kbd>U</kbd> look up at the stars</span>
+      <span class="touch-only">Left thumb walks · right buttons hop, run &amp; look up at the stars</span>
+    </div>
+    <p class="fine" id="installHint"></p>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="counter" title="Cards found"><span class="star">★</span> <b id="countNum">0</b><span class="of">/<span id="countTotal">112</span></span></div>
+  <div id="zoneBanner"><small id="zoneMonth"></small><span id="zoneName"></span></div>
+  <div id="compass" class="hidden"><div id="compassArrow"><svg viewBox="0 0 24 24"><path d="M12 2 L20 20 L12 15 L4 20 Z"/></svg></div><small id="compassDist"></small></div>
+  <div id="topButtons">
+    <button id="btnMusic" aria-label="Music on/off">♪</button>
+    <button id="btnStarsTop" aria-label="Look at the stars">✦</button>
+    <button id="btnMenu" aria-label="Menu">☰</button>
+  </div>
+  <div id="prompt" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <div id="touch" class="hidden">
+    <div id="joyZone"><div id="joy"><div id="joyKnob"></div></div></div>
+    <div id="touchBtns">
+      <button id="tbRun" aria-label="Run">run</button>
+      <button id="tbStars" aria-label="Stars">✦</button>
+      <button id="tbA" aria-label="Hop / interact">A</button>
+    </div>
+  </div>
+</div>
+
+<!-- mini-game HUD -->
+<div id="miniHud" class="hidden">
+  <div id="miniTitle"></div>
+  <div id="miniHint"></div>
+  <div id="miniBar"><i></i></div>
+  <button id="miniSkip" class="btn small">Skip ⏭</button>
+</div>
+
+<!-- card -->
+<div id="cardModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="hearts" id="cardHearts"></div>
+  <div class="polaroid" id="polaroid">
+    <div class="photoWrap">
+      <img id="cardImg" alt="" draggable="false">
+      <div id="cardArt" class="art"></div>
+      <span id="cardNum" class="tag"></span>
+    </div>
+    <div class="cardBody">
+      <p id="cardText"></p>
+      <div class="cardFoot"><span id="cardSeq"></span><button id="cardNext" class="btn primary">Keep walking ♥</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- constellation -->
+<div id="starsView" class="hidden">
+  <div id="starsTitle"><span id="starsProg"><b id="starsCount">0</b> of <span id="starsTotal">112</span> stars lit</span><span id="starsDone" class="hidden">Every star is lit ♥</span></div>
+  <canvas id="starsCanvas"></canvas>
+  <div id="starsTip" class="hidden"></div>
+  <div id="starsFoot">
+    <div class="row"><button id="starsNext" class="btn primary small">Read the next one ▸</button><button id="starsHome" class="btn primary small hidden">Go to Big Pengu ♥</button></div>
+    <div><span class="desktop-only">Click any star to read it, even one you haven't found yet · Enter reads the next</span><span class="touch-only">Tap any star to read it, even one you haven't found yet</span> · <button id="starsClose" class="link">Stand back up (U)</button></div>
+  </div>
+</div>
+
+<!-- menu -->
+<div id="menu" class="modal hidden">
+  <div class="panel">
+    <h2>Pause</h2>
+    <div class="menu-grid">
+      <button class="btn primary" id="mResume">Resume</button>
+      <button class="btn" id="mStars">Look at the stars ✦</button>
+      <button class="btn" id="mMusic">Music: on</button>
+      <button class="btn" id="mQuality">Graphics: auto</button>
+      <button class="btn" id="mSaveCode">Save code</button>
+      <button class="btn" id="mLoadCode">Load code</button>
+      <button class="btn danger" id="mReset">Start over</button>
+    </div>
+    <div id="codeBox" class="hidden">
+      <p id="codeHelp"></p>
+      <textarea id="codeText" rows="3" spellcheck="false" autocomplete="off" autocapitalize="characters"></textarea>
+      <div class="row"><button class="btn small" id="codeAction">Copy</button><button class="btn small" id="codeCancel">Close</button></div>
+      <p id="codeMsg" class="fine"></p>
+    </div>
+    <p class="fine" id="saveNote"></p>
+  </div>
+</div>
+
+<!-- ending letter -->
+<div id="ending" class="screen hidden">
+  <div class="letter">
+    <div class="letter-photo hidden" id="letterPhoto"></div>
+    <h2 id="letterTitle">For Lawanya</h2>
+    <div id="letterBody"></div>
+    <div class="row"><button id="letterClose" class="btn primary hidden">Walk back into the snow ♥</button></div>
+  </div>
+</div>
+
+<div id="ytHost" aria-hidden="true"></div>
+<div id="ribbon" class="hidden">DEMO CONTENT — run tools/build_content.py</div>
+<div id="rotate" class="hidden"><div>🔄<br>Turn your phone sideways<br><small>it looks best in landscape</small><br><button id="rotateOk" class="btn small">Keep portrait</button></div></div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  // if the module graph never started (missing vendor/three, opened via file://, ...), say so instead of spinning forever
+  setTimeout(function () {
+    if (window.__pengu) return;
+    var m = document.getElementById('loadMsg');
+    if (m) m.innerHTML = 'The game files did not load.<br><small>Developer note: is <code>vendor/three/</code> present, and is this served over http (not file://)?</small>';
+  }, 8000);
+</script>
+<noscript>This little world needs JavaScript. 🐧</noscript>
+</body>
+</html>
