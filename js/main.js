@@ -110,7 +110,7 @@ async function boot() {
   Object.defineProperties(window.__pengu, { // handy for debugging in the console: __pengu.player, __pengu.save ...
     state: { get: () => state }, mini: { get: () => mini }, prompt: { get: () => currentPrompt }, ending: { get: () => ending }, constellation: { get: () => constellation }, fin: { get: () => fin },
   });
-  Object.assign(window.__pengu, { player, save, world, layout, ui, input, audio, atmo, cards, tick });
+  Object.assign(window.__pengu, { player, save, world, layout, ui, input, audio, atmo, cards, tick, pengu });
 }
 
 // "Reasons 9–16": which of the reasons are scattered through this stretch of the glacier
@@ -332,10 +332,14 @@ function runFinale(choice) {
   const big = home.big, bp = big.root.getWorldPosition(new THREE.Vector3());
   const saved = { parent: big.root.parent, pos: big.root.position.clone(), scale: big.root.scale.clone(), rot: big.root.rotation.clone() };
   scene.attach(big.root); // step off the scooter (keeps where he stands)
+  big.root.rotation.set(0, 0, 0); // attach() re-expresses his turn as x=180deg / z=180deg plus a mirrored yaw, which made him face the wrong way and spin the opposite way
+  // park his scooter beside them (it used to stand where they hug, with the handlebar through their heads)
+  const sc = home.scooter, scSaved = { parent: sc.parent, pos: sc.position.clone(), rot: sc.rotation.clone() }; scene.attach(sc);
+  { const ddx = player.x - bp.x, ddz = player.z - bp.z, ddl = Math.hypot(ddx, ddz) || 1; sc.rotation.set(0, Math.atan2(-ddz / ddl, ddx / ddl), 0); sc.position.set(bp.x - ddz / ddl * 3.4 - ddx / ddl * 0.5, world.heightAt(bp.x, bp.z), bp.z + ddx / ddl * 3.4 - ddz / ddl * 0.5); }
   const dx = player.x - bp.x, dz = player.z - bp.z, dl = Math.hypot(dx, dz) || 1;
   const kiss = choice !== 'hug', hug = choice !== 'kiss';
   fin = {
-    t: 0, choice, big, home, saved, gy: world.heightAt(bp.x, bp.z), bx: bp.x, bz: bp.z, dx: dx / dl, dz: dz / dl, d0: dl, msg: false, maxRise: 0, lastHeart: 0,
+    t: 0, choice, big, home, saved, scSaved, gy: world.heightAt(bp.x, bp.z), bx: bp.x, bz: bp.z, dx: dx / dl, dz: dz / dl, d0: dl, msg: false, maxRise: 0, lastHeart: 0,
     hugAt: 1.2, kissAt: choice === 'both' ? 4.4 : 1.4, riseAt: kiss ? (choice === 'both' ? 5.8 : 2.8) : 1e9, riseDur: 8, msgAt: kiss ? (choice === 'both' ? 5.8 : 2.8) + 8.8 : 6.8, hug, kiss,
   };
   state = 'finale'; ui.showHud(false); ui.prompt(null); input.clear(); audio.win();
@@ -351,8 +355,8 @@ function finaleTick(dt) {
   const mx = f.bx + f.dx * gap / 2, mz = f.bz + f.dz * gap / 2, bob = rise > 0 ? Math.sin(t * 2.1) * 0.18 : 0, y = f.gy + rise + bob;
   const lx = mx + rx * gap / 2, lz = mz + rz * gap / 2, bxn = mx - rx * gap / 2, bzn = mz - rz * gap / 2;
   // Lawanya
-  pengu.root.position.set(lx, y, lz); pengu.root.rotation.y = Math.atan2(-rx, -rz); pengu.update(dt, { moving: 0, t: time });
-  f.big.root.position.set(bxn, y, bzn); f.big.root.rotation.y = Math.atan2(rx, rz); f.big.root.scale.setScalar(0.95); f.big.update(dt, { moving: 0, t: time });
+  pengu.root.position.set(lx, y, lz); pengu.root.rotation.set(0, Math.atan2(-rx, -rz), 0); pengu.update(dt, { moving: 0, t: time });
+  f.big.root.position.set(bxn, y, bzn); f.big.root.rotation.set(0, Math.atan2(rx, rz), 0); f.big.root.scale.setScalar(0.95); f.big.update(dt, { moving: 0, t: time });
   for (const p of [pengu, f.big]) { // flippers wrap round each other; both lean in for the kiss
     p.flips[0].rotation.x = p.flips[1].rotation.x = -1.3 * hugAmt - 0.2 * kissAmt; p.flips[0].rotation.z = -0.32 + 0.95 * hugAmt; p.flips[1].rotation.z = 0.32 - 0.95 * hugAmt;
     p.rig.rotation.x = 0.1 * hugAmt + 0.2 * kissAmt; p.body.scale.y = 1 - 0.04 * Math.sin(t * 5) * hugAmt;
@@ -376,6 +380,7 @@ async function endFinale() {
   const f = fin; if (!f) return;
   await ui.fade(true);
   f.saved.parent.add(f.big.root); f.big.root.position.copy(f.saved.pos); f.big.root.scale.copy(f.saved.scale); f.big.root.rotation.copy(f.saved.rot);
+  f.scSaved.parent.add(f.home.scooter); f.home.scooter.position.copy(f.scSaved.pos); f.home.scooter.rotation.copy(f.scSaved.rot);
   f.home.setPaused && f.home.setPaused(false); atmo.nightOverride = 0;
   player.x = f.bx; player.z = f.bz - 7; player.gy = world.heightAt(player.x, player.z); player.yaw = 0; camYaw = pathYaw(player.z);
   fin = null; state = 'play'; ui.showHud(true); updateCamera(1, true);
