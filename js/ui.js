@@ -9,7 +9,7 @@ export class UI {
       'compass', 'compassArrow', 'compassDist', 'btnMusic', 'btnStarsTop', 'btnMenu', 'prompt', 'toast', 'cardModal', 'polaroid', 'cardImg', 'cardArt', 'cardNum', 'cardText', 'cardSeq',
       'cardNext', 'cardHearts', 'starsView', 'starsCanvas', 'starsTip', 'starsCount', 'starsTotal', 'starsClose', 'starsNext', 'starsHome', 'starsProg', 'starsDone', 'menu', 'mResume', 'mStars', 'mMusic', 'mQuality', 'mSaveCode',
       'mLoadCode', 'mReset', 'codeBox', 'codeHelp', 'codeText', 'codeAction', 'codeCancel', 'codeMsg', 'saveNote', 'ending', 'letterPhoto', 'letterTitle', 'letterBody',
-      'letterClose', 'miniHud', 'miniTitle', 'miniHint', 'miniBar', 'miniSkip', 'miniCount', 'miniPrompt', 'speedo', 'speedNum', 'fade', 'ribbon', 'rotate', 'rotateOk', 'herName', 'reasonCount', 'introNote', 'introText', 'intro', 'btnIntroGo'].forEach((id) => { this.e[id] = $(id); });
+      'letterClose', 'miniHud', 'miniTitle', 'miniHint', 'miniBar', 'miniSkip', 'miniCount', 'miniPrompt', 'miniCam', 'speedo', 'speedNum', 'choice', 'chHug', 'chKiss', 'chBoth', 'fade', 'ribbon', 'rotate', 'rotateOk', 'herName', 'reasonCount', 'introNote', 'introText', 'intro', 'btnIntroGo'].forEach((id) => { this.e[id] = $(id); });
     this._toastT = 0; this._bannerT = 0; this._cardQueue = []; this._cardIdx = 0; this._cardOnClose = null; this.cardOpen = false;
     this.menuOpen = false; this.letterOpen = false; this._promptCb = null;
     this.e.cardNext.addEventListener('click', () => this.nextCard());
@@ -136,8 +136,14 @@ export class UI {
   miniHint(t) { this.e.miniHint.textContent = t; }
   miniPrompt(text, cb) { const p = this.e.miniPrompt; if (!text) { p.classList.add('hidden'); p.onclick = null; return; } p.textContent = text; p.classList.remove('hidden'); p.onclick = cb || null; }
   miniCount(text) { const c = this.e.miniCount; c.textContent = text || ''; c.classList.remove('pop'); if (text) { void c.offsetWidth; c.classList.add('pop'); } }
+  miniCam(cb) { const b = this.e.miniCam; if (!cb) { b.classList.add('hidden'); b.onclick = null; return; } b.classList.remove('hidden'); b.onclick = cb; }
+  showChoice(cb) { // hug / kissie pissie / both
+    this.e.choice.classList.remove('hidden');
+    const pick = (k) => () => { if (this.e.choice.classList.contains('hidden')) return; this.e.choice.classList.add('hidden'); cb(k); };
+    this.e.chHug.onclick = pick('hug'); this.e.chKiss.onclick = pick('kiss'); this.e.chBoth.onclick = pick('both');
+  }
   speedo(mph) { if (mph == null) { this.e.speedo.classList.add('hidden'); return; } this.e.speedo.classList.remove('hidden'); this.e.speedNum.textContent = Math.round(mph); }
-  hideMini() { this.e.miniHud.classList.add('hidden'); this.miniPrompt(null); this.miniCount(''); this.speedo(null); }
+  hideMini() { this.e.miniHud.classList.add('hidden'); this.miniCam(null); this.miniPrompt(null); this.miniCount(''); this.speedo(null); }
 
   // ---------- menu ----------
   openMenu(h) {

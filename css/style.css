@@ -198,3 +198,8 @@ textarea { width: 100%; border-radius: 12px; border: 1px solid rgba(255, 255, 25
 #intro { background: radial-gradient(ellipse at 50% 0%, rgba(255, 183, 138, .2), transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(80, 220, 170, .16), transparent 55%), rgba(6, 13, 29, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); overflow-y: auto; justify-content: flex-start; touch-action: pan-y; }
 #intro .note { margin: auto auto 26px; max-width: 620px; padding: 28px 32px 22px; animation: rise 1.4s cubic-bezier(.2, .8, .2, 1) both; } #intro .note p { font-size: clamp(24px, 4.2vw, 36px); }
 #intro .btn { margin: 0 auto auto; animation: rise 1.4s .8s cubic-bezier(.2, .8, .2, 1) both; }
+
+#miniCam { position: absolute; right: calc(14px + var(--safe-r)); top: calc(112px + var(--safe-t)); pointer-events: auto; }
+.panel.choice { text-align: center; max-width: 560px; } .panel.choice h2 { margin-bottom: 4px; } .panel.choice p { margin: 0 0 18px; color: #d9e7ff; font-size: 18px; } .panel.choice small { display: block; margin-top: 14px; color: #9fb3d8; }
+.choice-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn.big { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 150px; padding: 18px 20px; font-size: 44px; line-height: 1; border-radius: 22px; } .btn.big span { font: 700 17px var(--ui); }

@@ -107,7 +107,7 @@ export const GATES = [
 ];
 
 export const DRESS_STOPS = [
-  [0.00, 0xffd54a],  // sunny yellow
+  [0.00, 0xe8e486],  // soft lemon-butter yellow (her cardigan)
   [0.35, 0xffb47a],  // peach
   [0.68, 0xff8fa8],  // coral rose
   [1.00, 0xff5fa8],  // full pink

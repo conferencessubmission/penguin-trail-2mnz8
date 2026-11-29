@@ -340,16 +340,24 @@ export function buildLandmark(type, ctx) {
   const b = B[type] || B.lanternPost; return b(ctx);
 }
 
-// Big Pengu's home: large igloo, string lights, two mugs of cocoa, Big Pengu waving.
+// Big Pengu's home: large igloo, string lights, cocoa, and Big Pengu waiting on his own scooter, waving. (Group faces +z.)
 export function buildHome() {
   const g = new THREE.Group();
   const ig = B.igloo({ r: 5.4 }); g.add(ig.group);
-  const big = createPengu({ big: true }); big.root.position.set(4.2, 0, 8.2); big.root.rotation.y = Math.PI + 0.35; g.add(big.root);
+  const big = createPengu({ big: true });
+  const sc = makeScooter(); sc.scale.setScalar(1.35); sc.position.set(4.2, 0, 8.2); sc.rotation.y = 0.35; g.add(sc);   // his scooter, turned a little towards whoever arrives
+  big.root.position.set(0, 0.34, 0); big.root.scale.setScalar(0.7); sc.add(big.root);
+  sc.userData.setSpeed(0);
   const bulbs = [];
   for (let i = 0; i < 18; i++) { const a = -Math.PI * 0.42 + (i / 17) * Math.PI * 0.84, r = 5.7; const col = [0xff5fa8, 0xffd54a, 0x8fd6ff][i % 3];
     const b = mesh(G.sphere, basic(hot(col, 2.4)), { s: 0.16, p: [Math.sin(a) * r * 0.98, 3.3 + Math.cos(a * 2.4) * 0.5 + 1.6 * Math.cos(a), Math.cos(a) * r * 0.98 - 0.3], cast: false }); g.add(b); bulbs.push(b); }
   g.add(mesh(G.cyl, M.woodLight, { s: [0.9, 0.9, 0.9], p: [-3.4, 0.45, 8.0] }));
   for (const x of [-3.7, -3.1]) g.add(mesh(G.cyl, M.snow, { s: [0.13, 0.2, 0.13], p: [x, 1.0, 8.0], cast: false }));
   g.add(glowSprite(0xffb35c, 9).translateY(1.8).translateZ(7));
-  return { group: g, big, glow: { x: 0, y: 2.0, z: 8.5, color: 0xffa95a, intensity: 26, dist: 34 }, colliders: [{ x: 0, z: 0, r: 5.0 }], tick: (t, dt) => { big.update(dt, { moving: 0, waving: true, t }); bulbs.forEach((b, i) => { b.scale.setScalar(0.16 * (0.85 + 0.25 * Math.sin(t * 3 + i))); }); } };
+  let paused = false;
+  return { group: g, big, scooter: sc, glow: { x: 0, y: 2.0, z: 8.5, color: 0xffa95a, intensity: 26, dist: 34 }, colliders: [{ x: 0, z: 0, r: 5.0 }], setPaused(v) { paused = v; },
+    tick: (t, dt) => {
+      if (!paused) { big.update(dt, { moving: 0, waving: true, t }); big.flips[0].rotation.x = -1.2; big.flips[0].rotation.z = -0.45; } // right flipper waves, left holds the handlebar
+      bulbs.forEach((b, i) => { b.scale.setScalar(0.16 * (0.85 + 0.25 * Math.sin(t * 3 + i))); });
+    } };
 }

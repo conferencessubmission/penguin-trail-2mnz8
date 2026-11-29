@@ -76,7 +76,7 @@ export class Scooter extends MiniBase {
       const m = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.14, 10, 36), neon(i % 2 ? 0x35e6d0 : 0xff5fa8)); m.position.set(centre(h.z), h.y, h.z); m.rotation.y = heading(h.z); scene.add(m); return { mesh: m, z: h.z, y: h.y, got: false };
     });
     // finish arch and the igloo with Big Pengu waiting
-    const fin = makeSign('FINISH ♥', 3.4); fin.position.set(0, 0, L); fin.rotation.y = Math.PI; scene.add(fin);
+    const fin = makeSign('PHINNISH ♥', 3.4); fin.position.set(0, 0, L); fin.rotation.y = Math.PI; scene.add(fin);
     this.home = buildHome(); this.home.group.position.set(0, 0, L + 36); this.home.group.rotation.y = Math.PI; scene.add(this.home.group);
 
     // the scooter, an under-glow so it stands out on the dark track, Lawanya, and a floating helmet
@@ -86,9 +86,10 @@ export class Scooter extends MiniBase {
     this.helmet = makeHelmetMesh(); this.helmet.scale.setScalar(1.7); this.helmet.position.set(-1.9, 2.9, -0.3); scene.add(this.helmet);
     this.phase = 'helmet'; this.t0 = 0; this.countT = 0; this.lastCount = '';
     this.mph = 0; this.speed = 0; this.rel = 0; this.z = 0; this.y = 0; this.vx = 0; this.vy = 0; this.air = false; this.spinning = false; this.spinT = 0; this.hitT = 0; this.prevSlope = 0;
-    this.rings = 0; this.tricks = 0; this.shownMph = -1; this.shownHint = '';
+    this.rings = 0; this.tricks = 0; this.shownMph = -1; this.shownHint = ''; this.faceCam = false;
     this.camera.position.set(3.6, 2.6, -6.6); this.camLook = new THREE.Vector3(-0.5, 1.3, 0);
     env.input.clearTaken();
+    env.ui.miniCam(() => { this.faceCam = !this.faceCam; });
     env.ui.miniPrompt('Put on your helmet ⛑️', () => this.wear()); env.ui.miniHint('Safety first, penguin! Then we ride.');
   }
 
@@ -98,7 +99,7 @@ export class Scooter extends MiniBase {
   }
   mount() { // hop onto the scooter, hands on the handlebar
     this.scooter.add(this.pengu.root); this.pengu.root.position.set(0, 0.34, 0.0); this.pengu.root.scale.setScalar(PSCALE); this.pengu.root.rotation.set(0, 0, 0);
-    this.phase = 'count'; this.countT = 0; this.lastCount = '';
+    this.phase = 'count'; this.countT = 0; this.lastCount = ''; this.faceCam = true; // see her face for the countdown
   }
   x() { return centre(this.z) + this.rel; }
 
@@ -122,7 +123,7 @@ export class Scooter extends MiniBase {
       this.countT += dt; const n = Math.floor(this.countT), txt = n < 3 ? String(3 - n) : 'GO!';
       if (txt !== this.lastCount) { this.lastCount = txt; ui.miniCount(txt); this.env.audio.pop(); if (txt === 'GO!') { ui.miniHint('Hold W to go full speed: 18 mph!'); ui.speedo(0); } }
       this.pengu.update(dt, { moving: 0, t });
-      if (this.countT >= 3.0) { this.phase = 'ride'; setTimeout(() => ui.miniCount(''), 700); }
+      if (this.countT >= 3.0) { this.phase = 'ride'; this.faceCam = false; setTimeout(() => ui.miniCount(''), 700); }
     } else { this.ride(dt, t, ax, jump); }
 
     // visuals shared by every phase
@@ -140,9 +141,15 @@ export class Scooter extends MiniBase {
     this.home.tick(t, dt);
     this.focus.set(this.x(), this.y, this.z);
     if (riding) {
-      const fin = this.phase === 'finish', cy = this.y * 0.6, cx = centre(this.z - 6.5) + this.rel * 0.5, lx = centre(this.z + (fin ? 26 : 9)) + this.rel * 0.5;
-      this.camera.position.lerp(new THREE.Vector3(cx, cy + 3.0, this.z - (fin ? 10 : 7.2)), damp(fin ? 1.5 : 5.5, dt));
-      this.camLook.lerp(new THREE.Vector3(lx, cy + 1.2, this.z + (fin ? 26 : 9)), damp(fin ? 1.5 : 7.5, dt));
+      if (this.faceCam) { // camera in front of her, looking back at her face
+        const h = heading(this.z), px = this.x(), fy = this.y * 0.8;
+        this.camera.position.lerp(new THREE.Vector3(px + Math.sin(h) * 5.0, fy + 1.9, this.z + Math.cos(h) * 5.0), damp(6, dt));
+        this.camLook.lerp(new THREE.Vector3(px, fy + 1.1, this.z), damp(9, dt));
+      } else {
+        const cy = this.y * 0.6, cx = centre(this.z - 6.5) + this.rel * 0.5, lx = centre(this.z + 9) + this.rel * 0.5;
+        this.camera.position.lerp(new THREE.Vector3(cx, cy + 3.0, this.z - 7.2), damp(5.5, dt));
+        this.camLook.lerp(new THREE.Vector3(lx, cy + 1.2, this.z + 9), damp(7.5, dt));
+      }
     }
     this.camera.lookAt(this.camLook);
     this.baseUpdate(dt, t);
@@ -151,6 +158,7 @@ export class Scooter extends MiniBase {
   ride(dt, t, ax, jump) {
     const ui = this.env.ui, finishing = this.phase === 'finish';
     this.hitT = Math.max(0, this.hitT - dt);
+    if (this.phase === 'ride' && this.env.input.take('cam')) this.faceCam = !this.faceCam;
     const target = finishing ? 0 : (ax.y > 0.3 ? MAX_MPH : ax.y < -0.3 ? 6 : 12);
     this.mph += (target - this.mph) * damp(finishing ? 1.2 : 1.6, dt); this.mph = Math.min(MAX_MPH, Math.max(0, this.mph));
     this.speed = this.mph * UNIT * (this.hitT > 0 ? 0.55 : 1);
@@ -192,7 +200,7 @@ export class Scooter extends MiniBase {
     const hint = this.phase === 'ride' && this.mph > 0 ? `Rings ${this.rings}/${this.hoops.length}  ·  Tricks ${this.tricks}  ·  Space in the air = trick!` : '';
     if (hint && hint !== this.shownHint) { this.shownHint = hint; ui.miniHint(hint); }
     this.setProgress(this.z / this.L);
-    if (this.phase === 'ride' && this.z >= this.L) { this.phase = 'finish'; ui.miniHint('You made it! Big Pengu is waiting ♥'); this.env.audio.win(); }
+    if (this.phase === 'ride' && this.z >= this.L) { this.phase = 'finish'; this.faceCam = true; ui.miniHint('You made it! Big Pengu is waiting ♥'); this.env.audio.win(); }
     if (finishing && !this.done && (this.speed < 0.5 || this.z > this.L + 15)) this.complete();
   }
 }

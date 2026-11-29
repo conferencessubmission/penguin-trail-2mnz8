@@ -108,7 +108,7 @@ async function boot() {
   addEventListener('pagehide', () => save.save()); document.addEventListener('visibilitychange', () => { if (document.hidden) save.save(); });
   requestAnimationFrame(frame);
   Object.defineProperties(window.__pengu, { // handy for debugging in the console: __pengu.player, __pengu.save ...
-    state: { get: () => state }, mini: { get: () => mini }, prompt: { get: () => currentPrompt }, ending: { get: () => ending }, constellation: { get: () => constellation },
+    state: { get: () => state }, mini: { get: () => mini }, prompt: { get: () => currentPrompt }, ending: { get: () => ending }, constellation: { get: () => constellation }, fin: { get: () => fin },
   });
   Object.assign(window.__pengu, { player, save, world, layout, ui, input, audio, atmo, cards, tick });
 }
@@ -154,6 +154,9 @@ function wire() {
     if (state === 'play') openMenu();
   });
   input.on('mute', () => toggleMusic());
+  input.on('k1', () => { if (state === 'choice') ui.e.chHug.onclick && ui.e.chHug.onclick(); });
+  input.on('k2', () => { if (state === 'choice') ui.e.chKiss.onclick && ui.e.chKiss.onclick(); });
+  input.on('k3', () => { if (state === 'choice') ui.e.chBoth.onclick && ui.e.chBoth.onclick(); });
   ui.e.btnMenu.onclick = () => { if (state === 'menu') closeMenu(); else if (state === 'play' || state === 'stars') openMenu(); };
   ui.e.btnMusic.onclick = () => toggleMusic();
   ui.e.btnStarsTop.onclick = () => toggleStars();
@@ -305,17 +308,78 @@ async function finale() {
 async function startEnding() {
   state = 'ending'; input.clear(); ui.prompt(null);
   const home = world.homeObj; if (!home) { state = 'play'; return; }
-  ending = { t: 0, tx: home.x - 3.2, tz: home.z - 6.6 };
-  // she walks to Big Pengu while hearts rise
-  bursts.burst(home.x + 2, home.y + 2, home.z - 6, { count: 140, speed: 8, up: 9, life: 2.8, colors: [0xff5fa8, 0xffd54a, 0xffffff, 0xffb6d6] });
+  const bp = home.big.root.getWorldPosition(new THREE.Vector3()); // Big Pengu, waiting on his scooter
+  ending = { t: 0, tx: bp.x, tz: bp.z - 2.7, bx: bp.x, bz: bp.z, arrived: false };
+  bursts.burst(bp.x, home.y + 2, bp.z - 4, { count: 140, speed: 8, up: 9, life: 2.8, colors: [0xff5fa8, 0xffd54a, 0xffffff, 0xffb6d6] });
   audio.win();
+}
+
+// The closing message (editable: put your own words in data/letter.txt)
+async function closingMessage() {
   let body = '';
   try { const r = await fetch('data/letter.txt', { cache: 'no-cache' }); body = r.ok ? await r.text() : ''; } catch (e) { /* none */ }
-  if (!body.trim()) body = `${CONFIG.herName},\n\n${N} reasons, and I still have a thousand more.\n\nHappy 2nd anniversary ♥`;
+  if (!body.trim()) body = `${CONFIG.herName},\n\n${N} reasons, one for every week, and I still have a thousand more.\n\nHappy 2nd anniversary, my penguin ♥`;
   let photo = null; try { const r = await fetch('assets/final/photo.jpg', { method: 'HEAD' }); if (r.ok) photo = 'assets/final/photo.jpg'; } catch (e) { /* none */ }
-  setTimeout(() => {
-    ui.showLetter({ title: `For ${CONFIG.herName}`, body: body.trim(), photo, onClose: () => { state = 'play'; ending = null; save.setStage('done'); save.data.endingSeen = true; save.save(); } });
-  }, 4200);
+  return { body: body.trim(), photo };
+}
+
+// ---------------- the finale: hug / kissie pissie / both, then (after a kiss) they rise into the stars ----------------
+let fin = null;
+const sm = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+function runFinale(choice) {
+  const home = world.homeObj; if (!home) { state = 'play'; return; }
+  home.setPaused && home.setPaused(true);
+  const big = home.big, bp = big.root.getWorldPosition(new THREE.Vector3());
+  const saved = { parent: big.root.parent, pos: big.root.position.clone(), scale: big.root.scale.clone(), rot: big.root.rotation.clone() };
+  scene.attach(big.root); // step off the scooter (keeps where he stands)
+  const dx = player.x - bp.x, dz = player.z - bp.z, dl = Math.hypot(dx, dz) || 1;
+  const kiss = choice !== 'hug', hug = choice !== 'kiss';
+  fin = {
+    t: 0, choice, big, home, saved, gy: world.heightAt(bp.x, bp.z), bx: bp.x, bz: bp.z, dx: dx / dl, dz: dz / dl, d0: dl, msg: false, maxRise: 0, lastHeart: 0,
+    hugAt: 1.2, kissAt: choice === 'both' ? 4.4 : 1.4, riseAt: kiss ? (choice === 'both' ? 5.8 : 2.8) : 1e9, riseDur: 8, msgAt: kiss ? (choice === 'both' ? 5.8 : 2.8) + 8.8 : 6.8, hug, kiss,
+  };
+  state = 'finale'; ui.showHud(false); ui.prompt(null); input.clear(); audio.win();
+}
+function finaleTick(dt) {
+  const f = fin; f.t += dt; const t = f.t;
+  const hugAmt = f.hug ? sm(f.hugAt, f.hugAt + 0.9, t) : 0.25 * sm(f.hugAt, f.hugAt + 0.9, t);
+  const kissAmt = f.kiss ? sm(f.kissAt, f.kissAt + 1.0, t) : 0;
+  const gapEnd = f.hug ? 1.02 : 0.95, gap = (f.d0 + (gapEnd - f.d0) * sm(0, 1.2, t)) - 0.1 * kissAmt;
+  const rise = f.kiss ? 38 * sm(f.riseAt, f.riseAt + f.riseDur, t) : 0; f.maxRise = Math.max(f.maxRise, rise);
+  const ang = f.kiss ? 0.55 * Math.max(0, t - f.riseAt) : 0, c = Math.cos(ang), s = Math.sin(ang);
+  const rx = f.dx * c + f.dz * s, rz = -f.dx * s + f.dz * c;                              // the pair waltzes slowly as they rise
+  const mx = f.bx + f.dx * gap / 2, mz = f.bz + f.dz * gap / 2, bob = rise > 0 ? Math.sin(t * 2.1) * 0.18 : 0, y = f.gy + rise + bob;
+  const lx = mx + rx * gap / 2, lz = mz + rz * gap / 2, bxn = mx - rx * gap / 2, bzn = mz - rz * gap / 2;
+  // Lawanya
+  pengu.root.position.set(lx, y, lz); pengu.root.rotation.y = Math.atan2(-rx, -rz); pengu.update(dt, { moving: 0, t: time });
+  f.big.root.position.set(bxn, y, bzn); f.big.root.rotation.y = Math.atan2(rx, rz); f.big.root.scale.setScalar(0.95); f.big.update(dt, { moving: 0, t: time });
+  for (const p of [pengu, f.big]) { // flippers wrap round each other; both lean in for the kiss
+    p.flips[0].rotation.x = p.flips[1].rotation.x = -1.3 * hugAmt - 0.2 * kissAmt; p.flips[0].rotation.z = -0.32 + 0.95 * hugAmt; p.flips[1].rotation.z = 0.32 - 0.95 * hugAmt;
+    p.rig.rotation.x = 0.1 * hugAmt + 0.2 * kissAmt; p.body.scale.y = 1 - 0.04 * Math.sin(t * 5) * hugAmt;
+  }
+  player.x = lx; player.z = lz; player.gy = f.gy; player.vx = player.vz = 0;
+  // hearts: as they hug, as they kiss, and a trail while they rise
+  if (t - f.lastHeart > (rise > 1 ? 0.12 : 0.55) && t > f.hugAt) { f.lastHeart = t; bursts.burst(mx, y + 1.8, mz, { count: rise > 1 ? 6 : 12, speed: rise > 1 ? 1.4 : 2.4, up: rise > 1 ? 1.5 : 4, life: 1.8, colors: [0xff5fa8, 0xffd54a, 0xffffff, 0xffb6d6] }); }
+  if (f.kiss && !f.kissed && t >= f.kissAt + 0.8) { f.kissed = true; audio.chime(9); bursts.burst(mx, y + 2.0, mz, { count: 160, speed: 7, up: 8, life: 2.6, colors: [0xff5fa8, 0xff7eb6, 0xffd54a, 0xffffff] }); }
+  if (f.hug && !f.hugged && t >= f.hugAt + 0.8) { f.hugged = true; audio.chime(4); }
+  // camera: close side view, then pulling back and up as they ascend into a starry sky
+  atmo.nightOverride += ((f.kiss ? sm(f.riseAt, f.riseAt + f.riseDur * 0.7, t) : 0) - atmo.nightOverride) * damp(2, dt);
+  const perpx = f.dz, perpz = -f.dx, r = 6.4 + rise * 0.42, h = 1.7 + rise * 0.5 + Math.sin(t * 0.3) * 0.2;
+  tmpV.set(mx + perpx * r, y + h, mz + perpz * r); camPos.lerp(tmpV, damp(3, dt)); camLook.lerp(tmpV.set(mx, y + 1.2 + rise * 0.04, mz), damp(4, dt));
+  camera.position.copy(camPos); camera.lookAt(camLook);
+  if (!f.msg && t >= f.msgAt) {
+    f.msg = true;
+    closingMessage().then(({ body, photo }) => ui.showLetter({ title: `For ${CONFIG.herName}`, body, photo, onClose: () => { save.setStage('done'); save.data.endingSeen = true; save.save(); endFinale(); } }));
+  }
+}
+async function endFinale() {
+  const f = fin; if (!f) return;
+  await ui.fade(true);
+  f.saved.parent.add(f.big.root); f.big.root.position.copy(f.saved.pos); f.big.root.scale.copy(f.saved.scale); f.big.root.rotation.copy(f.saved.rot);
+  f.home.setPaused && f.home.setPaused(false); atmo.nightOverride = 0;
+  player.x = f.bx; player.z = f.bz - 7; player.gy = world.heightAt(player.x, player.z); player.yaw = 0; camYaw = pathYaw(player.z);
+  fin = null; state = 'play'; ui.showHud(true); updateCamera(1, true);
+  await ui.fade(false);
 }
 
 // ---------------- per-frame ----------------
@@ -399,17 +463,21 @@ function tick(dt) {
     ending.t += dt; const dx = ending.tx - player.x, dz = ending.tz - player.z, d = Math.hypot(dx, dz);
     if (d > 0.4) { const s = Math.min(d, 4.2 * dt); player.x += dx / d * s; player.z += dz / d * s; player.yaw += angDiff(Math.atan2(dx, dz), player.yaw) * damp(8, dt); speed = 4; }
     player.gy = world.heightAt(player.x, player.z);
+    if (d <= 0.4 && !ending.arrived) { ending.arrived = true; player.yaw = Math.atan2(ending.bx - player.x, ending.bz - player.z); state = 'choice'; ui.showChoice((k) => runFinale(k)); }
     if (Math.floor(ending.t * 3) !== Math.floor((ending.t - dt) * 3) && ending.t < 5) bursts.burst(player.x + (Math.random() - 0.5) * 6, player.gy + 1.5, player.z + 3 + Math.random() * 4, { count: 8, speed: 2, up: 6, life: 2.2, colors: [0xff5fa8, 0xffd54a, 0xffffff] });
   }
   const lying = state === 'stars' || (state === 'menu' && stateBeforeMenu === 'stars');
-  pengu.root.position.set(player.x, player.gy + player.hop, player.z); pengu.root.rotation.y = player.yaw;
-  pengu.update(dt, { moving: Math.min(1, speed / CONFIG.walkSpeed), airborne: player.hop > 0.08, lieTarget: lying ? 1 : 0, t: time });
+  if (state === 'finale' && fin) finaleTick(dt);
+  else {
+    pengu.root.position.set(player.x, player.gy + player.hop, player.z); pengu.root.rotation.y = player.yaw;
+    pengu.update(dt, { moving: Math.min(1, speed / CONFIG.walkSpeed), airborne: player.hop > 0.08, lieTarget: lying ? 1 : 0, t: time });
+  }
   // stargazing: sky fades to a deep clear night, the constellation fades in
-  atmo.nightOverride += ((lying ? 1 : 0) - atmo.nightOverride) * damp(1.6, dt);
+  if (state !== 'finale') atmo.nightOverride += ((lying ? 1 : 0) - atmo.nightOverride) * damp(1.6, dt);
   if (state === 'stars' && !starsShown && time - lieStart > 1.1) { starsShown = true; ui.setStarsCount(save.count, N); refreshStarsButtons(); constellation.show(save.lastCard); }
   if (state === 'stars' || state === 'menu') constellation.update(dt);
 
-  updateCamera(dt, false);
+  if (state !== 'finale') updateCamera(dt, false);
   world.update(player.x, player.z, dt, time, atmo);
   const focus = tmpV.set(player.x, player.gy, player.z); atmo.update(player.z, camera, focus, time, dt);
   if (world.homeObj) { /* home animates through chunk ticks */ }

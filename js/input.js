@@ -56,6 +56,8 @@ export class Input {
         case 'KeyU': this.emit('stars'); break;
         case 'Escape': this.emit('menu'); break;
         case 'KeyM': this.emit('mute'); break;
+        case 'KeyC': this.emit('cam'); break;
+        case 'Digit1': this.emit('k1'); break; case 'Digit2': this.emit('k2'); break; case 'Digit3': this.emit('k3'); break;
         case 'KeyP': this.emit('menu'); break;
         default: break;
       }

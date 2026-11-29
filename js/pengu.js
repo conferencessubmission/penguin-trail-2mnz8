@@ -46,7 +46,7 @@ export function makeHelmetMesh() {
   return g;
 }
 
-export function createPengu({ dress = 0xffd54a, big = false, baby = false, outfit: outfitKind, bow = true } = {}) {
+export function createPengu({ dress = 0xe8e486, big = false, baby = false, outfit: outfitKind, bow = true } = {}) {
   outfitKind = outfitKind || (big ? 'sweater' : (baby ? 'none' : 'dress'));
   const root = new THREE.Group();
   const rig = new THREE.Group(); root.add(rig);
