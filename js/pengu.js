@@ -28,6 +28,24 @@ function lathe(fn, y0, y1, steps, mat, zScale = 0.92) {
 }
 const bodyR = (y) => 0.5 * Math.sqrt(Math.max(0, 1 - ((y - 0.58) / 0.58) ** 2));
 
+const HELM = {
+  shell: new THREE.MeshStandardMaterial({ color: 0x4fb7ff, roughness: 0.35, metalness: 0.1 }),
+  stripe: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }),
+  brim: new THREE.MeshStandardMaterial({ color: 0x1d2742, roughness: 0.6 }),
+  strap: new THREE.MeshStandardMaterial({ color: 0x2a2f3a, roughness: 0.8 }),
+};
+Object.values(HELM).forEach((m) => { m.userData.shared = true; });
+// a cute sky-blue scooter helmet (used on Pengu's head and as the floating prop in the scooter task)
+export function makeHelmetMesh() {
+  const g = new THREE.Group();
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), HELM.shell); shell.scale.set(0.47, 0.42, 0.46); shell.castShadow = true; g.add(shell);
+  const s1 = new THREE.Mesh(SPHERE, HELM.stripe); s1.scale.set(0.035, 0.425, 0.465); g.add(s1);
+  const s2 = new THREE.Mesh(SPHERE, HELM.stripe); s2.scale.set(0.475, 0.04, 0.2); s2.position.y = 0.17; g.add(s2);
+  const brim = new THREE.Mesh(SPHERE, HELM.brim); brim.scale.set(0.3, 0.035, 0.2); brim.position.set(0, 0.02, 0.4); g.add(brim);
+  for (const x of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 6), HELM.strap); st.position.set(x * 0.4, -0.12, 0.04); g.add(st); }
+  return g;
+}
+
 export function createPengu({ dress = 0xffd54a, big = false, baby = false, outfit: outfitKind, bow = true } = {}) {
   outfitKind = outfitKind || (big ? 'sweater' : (baby ? 'none' : 'dress'));
   const root = new THREE.Group();
@@ -45,6 +63,7 @@ export function createPengu({ dress = 0xffd54a, big = false, baby = false, outfi
   const beak = ell(0.075, 0.04, 0.09, MAT.orange, 0, 1.055, 0.4); body.add(beak);
 
   const eyes = new THREE.Group(); body.add(eyes);
+  const bowParts = [];
   for (const s of [-1, 1]) {
     const e = ell(0.062, 0.075, 0.05, MAT.eye, s * 0.15, 1.17, 0.375); eyes.add(e);
     eyes.add(ell(0.02, 0.02, 0.02, MAT.shine, s * 0.15 + s * -0.015 + 0.012, 1.2, 0.418));
@@ -73,8 +92,8 @@ export function createPengu({ dress = 0xffd54a, big = false, baby = false, outfi
     flips.forEach((p) => { const sl = ell(0.115, 0.17, 0.18, knit, 0, -0.08, 0); p.add(sl); });
     dressInfo = { mats: [knit, knitTrim], dress };
     if (bow && !baby) {
-      for (const s of [-1, 1]) { const w = ell(0.1, 0.07, 0.05, MAT.pink, s * 0.1, 1.5, 0.1); w.rotation.z = s * 0.4; body.add(w); }
-      body.add(ell(0.045, 0.045, 0.045, MAT.pink, 0, 1.5, 0.11));
+      for (const s of [-1, 1]) { const w = ell(0.1, 0.07, 0.05, MAT.pink, s * 0.1, 1.5, 0.1); w.rotation.z = s * 0.4; body.add(w); bowParts.push(w); }
+      const knot = ell(0.045, 0.045, 0.045, MAT.pink, 0, 1.5, 0.11); body.add(knot); bowParts.push(knot);
     }
   } else if (outfitKind === 'sweater') {
     // red sweater (top) + blue jeans (bottom)
@@ -99,6 +118,10 @@ export function createPengu({ dress = 0xffd54a, big = false, baby = false, outfi
 
   const api = {
     root, rig, body, flips, feet, eyes, shadow, phase: Math.random() * 6, blinkT: 2 + Math.random() * 3, lie: 0, wave: 0,
+    setHelmet(on) { // helmet on: the bow tucks away under it
+      if (on && !this.helmet) { this.helmet = makeHelmetMesh(); this.helmet.position.set(0, 1.27, 0.03); body.add(this.helmet); }
+      if (this.helmet) this.helmet.visible = !!on; bowParts.forEach((b) => { b.visible = !on; });
+    },
     setDress(hex) {
       if (!dressInfo) return;
       knit.color.setHex(hex);

@@ -9,7 +9,7 @@ export class UI {
       'compass', 'compassArrow', 'compassDist', 'btnMusic', 'btnStarsTop', 'btnMenu', 'prompt', 'toast', 'cardModal', 'polaroid', 'cardImg', 'cardArt', 'cardNum', 'cardText', 'cardSeq',
       'cardNext', 'cardHearts', 'starsView', 'starsCanvas', 'starsTip', 'starsCount', 'starsTotal', 'starsClose', 'starsNext', 'starsHome', 'starsProg', 'starsDone', 'menu', 'mResume', 'mStars', 'mMusic', 'mQuality', 'mSaveCode',
       'mLoadCode', 'mReset', 'codeBox', 'codeHelp', 'codeText', 'codeAction', 'codeCancel', 'codeMsg', 'saveNote', 'ending', 'letterPhoto', 'letterTitle', 'letterBody',
-      'letterClose', 'miniHud', 'miniTitle', 'miniHint', 'miniBar', 'miniSkip', 'fade', 'ribbon', 'rotate', 'rotateOk', 'herName', 'reasonCount', 'introNote', 'introText'].forEach((id) => { this.e[id] = $(id); });
+      'letterClose', 'miniHud', 'miniTitle', 'miniHint', 'miniBar', 'miniSkip', 'miniCount', 'miniPrompt', 'speedo', 'speedNum', 'fade', 'ribbon', 'rotate', 'rotateOk', 'herName', 'reasonCount', 'introNote', 'introText', 'intro', 'btnIntroGo'].forEach((id) => { this.e[id] = $(id); });
     this._toastT = 0; this._bannerT = 0; this._cardQueue = []; this._cardIdx = 0; this._cardOnClose = null; this.cardOpen = false;
     this.menuOpen = false; this.letterOpen = false; this._promptCb = null;
     this.e.cardNext.addEventListener('click', () => this.nextCard());
@@ -28,11 +28,7 @@ export class UI {
 
   showStart({ name, hasSave, count, total, ribbon, intro, onStart, onContinue }) {
     this.e.herName.textContent = name; this.e.reasonCount.textContent = total;
-    const text = (intro || '').trim(), box = this.e.introText; box.innerHTML = '';
-    this.e.introNote.classList.toggle('hidden', !text);
-    text.split(/(\b\d{2,3}\b)/).forEach((part) => { // the big numbers (112) get a pink scribble underline
-      if (!part) return; if (/^\d{2,3}$/.test(part)) { const b = document.createElement('b'); b.className = 'num'; b.textContent = part; box.appendChild(b); } else box.appendChild(document.createTextNode(part));
-    });
+    this._intro = (intro || '').trim();
     this.e.start.classList.remove('hidden');
     this.e.ribbon.textContent = ribbon || ''; this.e.ribbon.classList.toggle('hidden', !ribbon);
     this.e.btnContinue.classList.toggle('hidden', !hasSave);
@@ -44,6 +40,17 @@ export class UI {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const touch = matchMedia('(pointer: coarse)').matches;
     this.e.installHint.textContent = standalone ? '' : (ios ? 'On iPhone: tap Share → “Add to Home Screen” so Pengu remembers exactly where you stopped.' : (touch ? 'Tip: browser menu → “Add to Home screen” so Pengu remembers where you stopped.' : 'Your progress saves automatically on this device.'));
+  }
+
+  // the note, on its own screen after "Start walking"
+  showIntro(onGo) {
+    const text = this._intro || '', box = this.e.introText; box.innerHTML = '';
+    if (!text) { onGo(); return; }
+    text.split(/(\b\d{2,3}\b)/).forEach((part) => { // the big numbers (112) get a pink scribble underline
+      if (!part) return; if (/^\d{2,3}$/.test(part)) { const b = document.createElement('b'); b.className = 'num'; b.textContent = part; box.appendChild(b); } else box.appendChild(document.createTextNode(part));
+    });
+    this.e.intro.classList.remove('hidden');
+    this.e.btnIntroGo.onclick = () => { this.e.intro.classList.add('hidden'); onGo(); };
   }
 
   // ---------- HUD ----------
@@ -127,7 +134,10 @@ export class UI {
   }
   miniProgress(p) { this.e.miniBar.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; }
   miniHint(t) { this.e.miniHint.textContent = t; }
-  hideMini() { this.e.miniHud.classList.add('hidden'); }
+  miniPrompt(text, cb) { const p = this.e.miniPrompt; if (!text) { p.classList.add('hidden'); p.onclick = null; return; } p.textContent = text; p.classList.remove('hidden'); p.onclick = cb || null; }
+  miniCount(text) { const c = this.e.miniCount; c.textContent = text || ''; c.classList.remove('pop'); if (text) { void c.offsetWidth; c.classList.add('pop'); } }
+  speedo(mph) { if (mph == null) { this.e.speedo.classList.add('hidden'); return; } this.e.speedo.classList.remove('hidden'); this.e.speedNum.textContent = Math.round(mph); }
+  hideMini() { this.e.miniHud.classList.add('hidden'); this.miniPrompt(null); this.miniCount(''); this.speedo(null); }
 
   // ---------- menu ----------
   openMenu(h) {

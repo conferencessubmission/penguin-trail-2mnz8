@@ -123,6 +123,82 @@ export function makeJeep() {
   return g;
 }
 
+export function makeBus() {
+  // Pittsburgh Regional Transit look: white body, PRT blue and gold stripes, amber destination sign
+  const g = new THREE.Group(), BLUE = 0x0b4f9e, GOLD = 0xffc72c, WHITE = 0xf5f7fa;
+  const body = mergeParts([
+    { geo: G.box, color: WHITE, pos: [0, 0.95, 0], scale: [2.7, 1.1, 7.6] },
+    { geo: G.box, color: BLUE, pos: [0, 0.62, 0], scale: [2.72, 0.42, 7.62] },
+    { geo: G.box, color: GOLD, pos: [0, 0.98, 0], scale: [2.73, 0.12, 7.63] },
+    { geo: G.box, color: WHITE, pos: [0, 1.42, 0], scale: [2.72, 0.16, 7.62] },
+    { geo: G.box, color: 0xe6ebf2, pos: [0, 2.64, 0], scale: [2.8, 0.14, 7.7] },
+    { geo: G.box, color: BLUE, pos: [0, 2.74, 0], scale: [2.6, 0.05, 7.5] },
+    { geo: G.box, color: WHITE, pos: [0, 2.05, -3.78], scale: [2.7, 1.2, 0.1] },
+    { geo: G.box, color: BLUE, pos: [0, 1.2, -3.8], scale: [2.7, 0.4, 0.1] },
+    { geo: G.box, color: 0x3a3f4d, pos: [0, 1.52, 0], scale: [2.5, 0.08, 7.3] },
+    { geo: G.box, color: 0xff5a5f, pos: [0.9, 1.8, -3.86], scale: [0.35, 0.5, 0.05] }, { geo: G.box, color: 0xff5a5f, pos: [-0.9, 1.8, -3.86], scale: [0.35, 0.5, 0.05] },
+    { geo: G.box, color: 0xfff1b8, pos: [0.85, 0.9, 3.84], scale: [0.4, 0.22, 0.06] }, { geo: G.box, color: 0xfff1b8, pos: [-0.85, 0.9, 3.84], scale: [0.4, 0.22, 0.06] },
+    { geo: G.box, color: 0x20242c, pos: [0, 0.4, 3.85], scale: [2.6, 0.26, 0.12] },
+    ...[-1, 1].flatMap((x) => [-3.6, -1.2, 1.2, 3.6].map((z) => ({ geo: G.box, color: 0xdfe6f2, pos: [x * 1.34, 2.08, z], scale: [0.12, 1.2, 0.12] }))),
+    ...[-1, 1].flatMap((x) => [-2.6, -1.2, 0.2].map((z) => ({ geo: G.box, color: 0x2f6fb8, pos: [x * 0.72, 1.82, z], scale: [0.7, 0.55, 0.5] }))),
+  ]);
+  const bm = new THREE.Mesh(body, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, flatShading: true })); bm.castShadow = true; g.add(bm);
+  const glass = new THREE.Mesh(G.box, new THREE.MeshStandardMaterial({ color: 0x9fd6ff, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.26, depthWrite: false }));
+  glass.scale.set(2.62, 1.1, 7.3); glass.position.y = 2.08; g.add(glass);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.46), new THREE.MeshBasicMaterial({ map: canvasTex(320, 70, (c, w, h) => {
+    c.fillStyle = '#10131a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffb02e'; c.textBaseline = 'middle';
+    c.font = '700 54px ui-monospace, Menlo, monospace'; c.textAlign = 'left'; c.fillText('54', 14, h / 2 + 2);
+    c.font = '700 21px ui-monospace, Menlo, monospace'; c.fillText('NORTH SIDE-OAKLAND', 98, 24); c.fillText('-SOUTH SIDE', 98, 50);
+  }) }));
+  sign.position.set(0, 2.46, 3.88); g.add(sign);
+  const side = canvasTex(256, 96, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#0b4f9e'; c.font = '700 64px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PRT', w / 2, h / 2); c.fillStyle = '#ffc72c'; c.fillRect(w * 0.2, h - 12, w * 0.6, 7); });
+  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.56), new THREE.MeshBasicMaterial({ map: side, transparent: true })); p.position.set(s * 1.375, 1.0, -0.6); p.rotation.y = s * Math.PI / 2; g.add(p); }
+  g.userData.wheels = [];
+  for (const [x, z] of [[1.4, 2.5], [-1.4, 2.5], [1.4, -2.4], [-1.4, -2.4]]) {
+    const w = new THREE.Group(); w.position.set(x, 0.5, z);
+    w.add(mesh(G.cyl, M.tire, { s: [0.5, 0.36, 0.5], r: [0, 0, Math.PI / 2] })); w.add(mesh(G.cyl, M.jeepTrim, { s: [0.28, 0.38, 0.28], r: [0, 0, Math.PI / 2], cast: false }));
+    g.add(w); g.userData.wheels.push(w);
+  }
+  const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 8, 20), new THREE.MeshStandardMaterial({ color: 0x20242c })); wheel.position.set(-0.62, 2.0, 3.15); wheel.rotation.x = -0.9; g.add(wheel); g.userData.steer = wheel;
+  g.userData.seat = new THREE.Vector3(-0.62, 1.56, 2.55);
+  g.add(glowSprite(0xfff1c2, 2.4)).position.set(0, 0.9, 4.4);
+  return g;
+}
+
+// Lawanya's scooter: dark frame, grey grips, red wheels / cable / fender, LED display on the handlebar (matches her real one)
+export function makeScooter() {
+  const g = new THREE.Group();
+  const dark = std(0x3a404c, { roughness: 0.45 }), grey = std(0xa7abb3, { roughness: 0.85 }), red = std(0xe8383d, { roughness: 0.45 }), tire = std(0x1b1d22, { roughness: 0.95 });
+  g.add(mesh(G.box, dark, { s: [0.36, 0.08, 1.05], p: [0, 0.3, -0.08] }));
+  g.add(mesh(G.box, basic(hot(0xff3b3b, 1.8)), { s: [0.3, 0.025, 0.07], p: [0, 0.255, -0.6], cast: false }));          // rear red light strip
+  g.add(mesh(G.box, red, { s: [0.22, 0.05, 0.4], p: [0, 0.58, -0.66], r: [0.25, 0, 0] }));                           // rear fender
+  g.add(mesh(G.box, dark, { s: [0.2, 0.035, 0.36], p: [0, 0.57, 0.66], r: [-0.25, 0, 0] }));                         // front fender
+  g.userData.wheels = [];
+  for (const z of [0.64, -0.66]) {
+    const w = new THREE.Group(); w.position.set(0, 0.25, z);
+    w.add(mesh(G.cyl, tire, { s: [0.25, 0.11, 0.25], r: [0, 0, Math.PI / 2] }));
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.03, 8, 22), red); rim.rotation.y = Math.PI / 2; w.add(rim);
+    w.add(mesh(G.cyl, grey, { s: [0.06, 0.13, 0.06], r: [0, 0, Math.PI / 2], cast: false }));
+    for (let i = 0; i < 5; i++) w.add(mesh(G.box, grey, { s: [0.04, 0.3, 0.015], r: [(i * Math.PI) / 5, 0, 0], cast: false })); // spokes
+    g.add(w); g.userData.wheels.push(w);
+  }
+  // stem leans back from the front wheel to the handlebar (bar height = Lawanya's flippers; bar is wide so the grips show beside her)
+  const BAR_Y = 0.9, BAR_Z = 0.36;
+  g.add(mesh(G.cyl, dark, { s: [0.045, 0.6, 0.045], p: [0, 0.62, 0.46], r: [-0.35, 0, 0] }));
+  g.add(mesh(G.cyl, dark, { s: [0.035, 1.06, 0.035], p: [0, BAR_Y, BAR_Z], r: [0, 0, Math.PI / 2] }));
+  for (const x of [-1, 1]) g.add(mesh(G.cyl, grey, { s: [0.055, 0.22, 0.055], p: [x * 0.46, BAR_Y, BAR_Z], r: [0, 0, Math.PI / 2] }));
+  g.add(mesh(G.box, dark, { s: [0.12, 0.035, 0.22], p: [-0.34, BAR_Y + 0.05, BAR_Z + 0.02], r: [0, 0, 0.2] }));       // brake lever
+  const cable = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.014, 6, 18), red); cable.position.set(-0.06, 0.66, 0.44); cable.rotation.y = Math.PI / 2; g.add(cable);
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 64; const cx = cv.getContext('2d'); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const draw = (v) => { cx.fillStyle = '#05070a'; cx.fillRect(0, 0, 128, 64); cx.fillStyle = '#35ff9a'; cx.font = '700 46px ui-monospace, Menlo, monospace'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(Math.round(v)), 64, 34); cx.fillStyle = '#e8383d'; cx.fillRect(10, 56, 108, 4); tex.needsUpdate = true; };
+  draw(0);
+  g.add(mesh(G.box, dark, { s: [0.2, 0.09, 0.07], p: [0, BAR_Y + 0.07, BAR_Z + 0.03], cast: false }));
+  const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.085), new THREE.MeshBasicMaterial({ map: tex })); disp.position.set(0, BAR_Y + 0.075, BAR_Z - 0.008); disp.rotation.y = Math.PI; g.add(disp);
+  g.add(mesh(G.cyl, basic(hot(0xfff1c2, 2.2)), { s: [0.05, 0.03, 0.05], p: [0, 0.75, 0.56], r: [Math.PI / 2, 0, 0], cast: false })); // headlight
+  g.userData.setSpeed = draw; g.userData.bar = { y: BAR_Y, z: BAR_Z };
+  return g;
+}
+
 // ---------------- landmarks ----------------
 function signTexture(text) {
   return canvasTex(512, 256, (g, w, h) => {

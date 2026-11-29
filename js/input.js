@@ -7,6 +7,7 @@ export class Input {
     this.aHeld = false;
     this.enabled = true;
     this.listeners = {};
+    this._taken = {};
     this.isTouch = false;
     this._bindKeys();
     this._bindTouch();
@@ -14,7 +15,10 @@ export class Input {
   }
 
   on(name, fn) { (this.listeners[name] ||= []).push(fn); return this; }
-  emit(name) { if (!this.enabled && name !== 'menu' && name !== 'mute') return; (this.listeners[name] || []).forEach((f) => f()); }
+  emit(name) { if (!this.enabled && name !== 'menu' && name !== 'mute') return; this._taken[name] = (this._taken[name] || 0) + 1; (this.listeners[name] || []).forEach((f) => f()); }
+  // true once per key press / button tap (for "press Enter to ..." prompts inside the mini-games)
+  take(...names) { if (names.some((n) => this._taken[n] > 0)) { this._taken = {}; return true; } return false; }
+  clearTaken() { this._taken = {}; }
 
   clear() { this.keys.clear(); this.joy.x = this.joy.y = 0; this.aHeld = false; this._joyReset && this._joyReset(); }
 

@@ -79,7 +79,7 @@ export class SaveStore {
     this.ids = ids.slice(); this.N = ids.length;
     this.numOf = new Map(this.ids.map((id, i) => [id, i + 1]));
     this.sorted = [...this.ids].sort();
-    this.sig = fnv32(this.sorted.join('|')); // same for any ORDER of the same reasons; changes if one is added/edited/removed
+    this.sig = fnv32(this.sorted.join('|') + '#' + GATES.map((g) => g.id).join(',')); // same for any ORDER of the same reasons; changes if one is added/edited/removed
     this.storage = storage === undefined ? (typeof localStorage !== 'undefined' ? localStorage : null) : storage;
     this.persistent = !!this.storage;
     this.data = defaultSave(); this._set = new Set(); this._timer = null;

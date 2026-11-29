@@ -101,10 +101,9 @@ export const ZONES = [
 
 // Mini-game gates. `after` = zone index the gate follows.
 export const GATES = [
-  { id: 'hurdles', after: 1, title: 'Frozen Lake Dash', verb: 'start the lake dash', hint: 'Space / tap to hop over the ice blocks', icon: '🧊' },
-  { id: 'canoe',   after: 3, title: 'River Paddle',     verb: 'hop in the canoe',    hint: 'WASD / arrows to paddle downstream', icon: '🛶' },
-  { id: 'climb',   after: 5, title: 'Summit Climb',     verb: 'start climbing',      hint: 'Hold W / tap to climb, A and D to dodge icicles', icon: '🧗' },
-  { id: 'drive',   after: 7, title: 'Coastal Drive',    verb: 'hop in the jeep',     hint: 'WASD / arrows to drive through the glowing rings', icon: '🚙' },
+  { id: 'bus',     after: 1,  title: 'Bus 54',      verb: 'hop on bus 54',        hint: 'A / D (← →) to steer around the hurdles, W to speed up', icon: '🚌' },
+  { id: 'canoe',   after: 5,  title: 'River Paddle', verb: 'hop in the canoe',     hint: 'Row with A / D (← →) to steer, W to paddle harder',        icon: '🛶' },
+  { id: 'scooter', after: 11, title: 'Stunt Ride',   verb: 'start the stunt ride', hint: 'W faster, A / D steer, Space to hop and do tricks in the air', icon: '🛴', final: true },
 ];
 
 export const DRESS_STOPS = [

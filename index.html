@@ -43,13 +43,18 @@
       <button id="btnStart" class="btn primary">Start walking</button>
       <button id="btnContinue" class="btn hidden">Continue</button>
     </div>
-    <div class="note hidden" id="introNote"><span class="tape"></span><p id="introText"></p><span class="note-heart">♥</span></div>
     <div class="help">
       <span class="desktop-only"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows walk &nbsp;·&nbsp; <kbd>Shift</kbd> run &nbsp;·&nbsp; <kbd>Space</kbd> hop &nbsp;·&nbsp; <kbd>Enter</kbd> interact &nbsp;·&nbsp; <kbd>U</kbd> look up at the stars</span>
       <span class="touch-only">Left thumb walks · right buttons hop, run &amp; look up at the stars</span>
     </div>
     <p class="fine" id="installHint"></p>
   </div>
+</div>
+
+<!-- the note: shown on its own screen AFTER "Start walking", so it is not the first thing she sees -->
+<div id="intro" class="screen hidden">
+  <div class="note" id="introNote"><span class="tape"></span><p id="introText"></p><span class="note-heart">♥</span></div>
+  <button id="btnIntroGo" class="btn primary">Let’s go ♥</button>
 </div>
 
 <!-- HUD -->
@@ -80,6 +85,9 @@
   <div id="miniTitle"></div>
   <div id="miniHint"></div>
   <div id="miniBar"><i></i></div>
+  <div id="miniCount"></div>
+  <button id="miniPrompt" class="btn primary hidden"></button>
+  <div id="speedo" class="hidden"><b id="speedNum">0</b><small>MPH</small></div>
   <button id="miniSkip" class="btn small">Skip ⏭</button>
 </div>
 

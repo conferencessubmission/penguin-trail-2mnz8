@@ -25,7 +25,7 @@ export class MiniBase {
   setProgress(p) { this.env.ui.miniProgress(p); }
   complete() {
     if (this.done) return; this.done = true; this.env.ui.miniProgress(1); this.env.ui.miniHint('You did it! ♥');
-    this.env.audio.win(); const p = this.pengu.root.position;
+    this.env.audio.win(); const p = this.pengu.root.getWorldPosition(new THREE.Vector3());
     this.bursts.burst(p.x, p.y + 2, p.z, { count: 120, speed: 8, up: 9, life: 2.2 });
     setTimeout(() => this.env.finish('done'), 1900);
   }

@@ -187,9 +187,14 @@ textarea { width: 100%; border-radius: 12px; border: 1px solid rgba(255, 255, 25
 .note .num { font-style: normal; color: #d6247a; font-size: 1.25em; padding: 0 .06em; background: linear-gradient(transparent 62%, rgba(255, 126, 182, .45) 62%); border-radius: 3px; }
 .note .tape { position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(255, 183, 213, .8); transform: rotate(2deg); box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
 .note-heart { position: absolute; right: 16px; bottom: 6px; color: #ff5fa8; font-size: 22px; animation: aBeat 1.4s ease-in-out infinite; }
-@media (orientation: landscape) and (max-height: 560px) {
-  .title-card { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; align-items: center; max-width: 880px; text-align: left; }
-  .title-card > .eyebrow, .title-card > h1, .title-card > .sub, .title-card > .row, .title-card > .help, .title-card > .fine { grid-column: 1; text-align: left; justify-content: flex-start; }
-  .title-card > h1 { font-size: clamp(40px, 9vh, 64px); margin: .05em 0; } .title-card > .help { display: none; }
-  .title-card > .note { grid-column: 2; grid-row: 1 / span 5; margin: 0; } .note p { font-size: clamp(17px, 4.4vh, 22px); }
-}
+
+/* ---------- scooter ride HUD ---------- */
+#miniCount { position: absolute; top: 36%; left: 0; right: 0; text-align: center; font-family: var(--hand); font-weight: 700; font-size: clamp(80px, 22vmin, 190px); line-height: 1; color: #fff; text-shadow: 0 6px 30px rgba(255, 95, 168, .7), 0 2px 0 #c2306f; pointer-events: none; }
+#miniCount.pop { animation: countPop .9s cubic-bezier(.2, 1.4, .3, 1) both; } @keyframes countPop { from { transform: scale(2.4); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); } }
+#miniPrompt { position: absolute; bottom: calc(18% + var(--safe-b)); left: 50%; transform: translateX(-50%); pointer-events: auto; font-size: 20px; padding: 14px 30px; animation: float 1.6s ease-in-out infinite; white-space: nowrap; }
+#speedo { position: absolute; bottom: calc(18px + var(--safe-b)); left: 50%; transform: translateX(-50%); min-width: 150px; padding: 8px 20px 6px; border-radius: 14px; background: #0b0d12; border: 2px solid #e8383d; box-shadow: 0 0 22px rgba(232, 56, 61, .35), inset 0 0 14px rgba(0, 255, 140, .08); text-align: center; pointer-events: none; }
+#speedo b { display: inline-block; font: 700 46px/1 ui-monospace, Menlo, monospace; color: #35ff9a; text-shadow: 0 0 14px rgba(53, 255, 154, .75); min-width: 2ch; } #speedo small { margin-left: 8px; font: 700 13px var(--ui); color: #9ff3c9; letter-spacing: .12em; }
+
+#intro { background: radial-gradient(ellipse at 50% 0%, rgba(255, 183, 138, .2), transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(80, 220, 170, .16), transparent 55%), rgba(6, 13, 29, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); overflow-y: auto; justify-content: flex-start; touch-action: pan-y; }
+#intro .note { margin: auto auto 26px; max-width: 620px; padding: 28px 32px 22px; animation: rise 1.4s cubic-bezier(.2, .8, .2, 1) both; } #intro .note p { font-size: clamp(24px, 4.2vw, 36px); }
+#intro .btn { margin: 0 auto auto; animation: rise 1.4s .8s cubic-bezier(.2, .8, .2, 1) both; }

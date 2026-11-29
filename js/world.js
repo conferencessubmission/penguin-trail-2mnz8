@@ -5,7 +5,8 @@ import { CONFIG, ZONES } from './config.js';
 import { pathX, pathYaw, smoothstep, elevationAt, mulberry32, zoneBlend, zoneIndexAt } from './layout.js';
 import { fbm, clamp, mix } from './util.js';
 import { mergeParts, canvasTex } from './util3d.js';
-import { M, buildLandmark, buildHome, makeSign, makeWaterMaterial, makeCanoe, makeJeep } from './landmarks.js';
+import { M, buildLandmark, buildHome, makeSign, makeWaterMaterial, makeCanoe, makeBus, makeScooter } from './landmarks.js';
+import { makeHelmetMesh } from './pengu.js';
 
 const CORR = CONFIG.corridorHalf, CH = 64, SEA_Y = -1.6, SEA_FLOOR = -7;
 export const WORLD = { CH, SEA_Y, CORR };
@@ -278,10 +279,15 @@ export class World {
     }
     // themed decor in front of the gate
     const dz = -12;
-    if (g.id === 'hurdles') for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.9, 0.7), M.ice); b.position.set((i - 1.5) * 2.6, 0.45, dz - i * 3); b.castShadow = true; grp.add(b); }
+    const world = (lx, lz) => ({ x: g.x + (lx * Math.cos(yaw) + lz * Math.sin(yaw)), z: g.z + (-lx * Math.sin(yaw) + lz * Math.cos(yaw)) });
+    if (g.id === 'bus') { const b = makeBus(); b.position.set(-6.5, 0, dz); b.rotation.y = 0.35; grp.add(b); const p = world(-6.5, dz); chunk.colliders.push({ x: p.x, z: p.z, r: 3.6 }, { x: p.x + 2.2 * Math.sin(yaw), z: p.z + 2.2 * Math.cos(yaw), r: 3.2 }, { x: p.x - 2.2 * Math.sin(yaw), z: p.z - 2.2 * Math.cos(yaw), r: 3.2 }); }
     if (g.id === 'canoe') { const c = makeCanoe(); c.position.set(-5, 0.2, dz); c.rotation.y = 0.4; grp.add(c); }
-    if (g.id === 'drive') { const j = makeJeep(); j.position.set(-6, 0, dz); j.rotation.y = 0.5; grp.add(j); chunk.colliders.push({ x: g.x + (-6 * Math.cos(yaw) + dz * Math.sin(yaw)), z: g.z + (6 * Math.sin(yaw) + dz * Math.cos(yaw)), r: 2.4 }); }
-    if (g.id === 'climb') for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.ConeGeometry(7, 22, 5), M.snowBlue); w.position.set(s * (W - 2), 9, 14); w.castShadow = true; grp.add(w); }
+    if (g.id === 'scooter') {
+      const sc = makeScooter(); sc.position.set(-5.5, 0, dz); sc.rotation.y = 0.5; sc.scale.setScalar(1.5); grp.add(sc);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 1.4, 8), M.woodDark); post.position.set(-3.2, 0.7, dz - 1); grp.add(post);
+      const hm = makeHelmetMesh(); hm.scale.setScalar(1.6); hm.position.set(-3.2, 1.55, dz - 1); grp.add(hm); chunk.ticks.push((t) => { hm.rotation.y = t * 0.9; });
+      const p = world(-5.5, dz); chunk.colliders.push({ x: p.x, z: p.z, r: 1.4 });
+    }
     chunk.group.add(grp);
     this.gateObjs.set(g.id, { group: grp, portal, gate: g, chunk });
     chunk.ticks.push((t) => { if (portal && portal.parent) { portal.material.map.offset.y = -t * 0.08; portal.material.opacity = 0.7 + 0.15 * Math.sin(t * 2); } });

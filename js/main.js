@@ -46,7 +46,7 @@ async function boot() {
   data = await (await fetch(CONFIG.dataUrl, { cache: 'no-cache' })).json();
   cards = data.cards; N = cards.length; layout = buildLayout(N);
   // test shortcuts must NEVER touch the real saved game: any of them switches saving off entirely
-  testMode = params.has('fresh') || params.has('read') || params.get('gates') === 'all';
+  testMode = params.has('fresh') || params.has('read') || params.get('gates') === 'all' || params.has('ride');
   save = new SaveStore(makeCardIds(cards), testMode ? null : undefined);
   if (params.has('read')) save.debugRead(+params.get('read'));
   if (params.get('gates') === 'all') GATES.forEach((g) => { save.data.gates[g.id] = 'done'; });
@@ -100,7 +100,7 @@ async function boot() {
   state = 'start';
   ui.showStart({
     name: CONFIG.herName, hasSave: has, count: save.count, total: N, ribbon: data.placeholder ? 'DEMO CONTENT · run tools/build_content.py' : (testMode ? 'TEST MODE · nothing is saved' : ''), intro,
-    onStart: () => begin(true), onContinue: () => begin(false),
+    onStart: () => { audio.start(); if (params.has('ride')) begin(true); else ui.showIntro(() => begin(true)); }, onContinue: () => begin(false),
   });
   ui.setMusicIcon(audio.muted); ui.setCount(save.count, N, false);
   addEventListener('resize', onResize); onResize();
@@ -134,7 +134,9 @@ function begin(fresh) {
   ui.setCount(save.count, N, false); ui.setMusicIcon(audio.muted);
   if (save.data.stage === 'new') save.setStage('playing');
   lastZone = -1;
-  if (fresh) setTimeout(() => ui.toast('Walk into a glowing card to read it ♥  (Shift to run, U to look at the stars)', 6500), 1800);
+  const rideGate = params.get('ride') && layout.gates.find((x) => x.id === params.get('ride')); // test shortcut: ?ride=bus | canoe | scooter
+  if (rideGate) setTimeout(() => { if (state === 'play') launchGate(rideGate); }, 400);
+  else if (fresh) setTimeout(() => ui.toast('Walk into a glowing card to read it ♥  (Shift to run, U to look at the stars)', 6500), 1800);
   else setTimeout(() => ui.toast(`Welcome back, ${CONFIG.herName} ♥`, 2800), 600);
 }
 
@@ -230,10 +232,10 @@ async function goHome() { // everything is lit: skip the walk and meet Big Pengu
   world.prewarm(player.x, player.z); state = 'play'; updateCamera(1, true);
   await ui.fade(false);
 }
-function afterRead() {
+function afterRead(quiet) {
   if (save.complete && save.data.stage !== 'ending' && save.data.stage !== 'done') {
     save.setStage('ending'); bursts.burst(player.x, player.gy + 2, player.z, { count: 120, speed: 7, up: 8, life: 2.4 });
-    audio.win(); ui.toast('Every star is lit ♥  Follow the arrow to find Big Pengu.', 7000);
+    audio.win(); if (!quiet) ui.toast('Every star is lit ♥  Follow the arrow to find Big Pengu.', 7000);
   } else if (save.count === 1 && !save.data.stars.seen) setTimeout(() => ui.toast('Tired? Press U (or ✦) to lie down and look at your stars ✦', 6000), 900);
 }
 
@@ -283,9 +285,20 @@ async function finishMini(result) {
   const rewards = lay.rewardIdx.filter((n) => !save.isRead(n));
   if (rewards.length) {
     state = 'card'; rewards.forEach((n) => save.markRead(n)); ui.setCount(save.count, N, true); pengu.setDress(dressColor(save.progress));
-    ui.toast(`${g.title} complete! A chest of ${rewards.length} reasons ♥`, 2400);
-    setTimeout(() => ui.showCards(rewards.map(cardData), { seqLabel: 'Chest ♥ ', onClose: () => { state = 'play'; afterRead(); } }), 700);
-  }
+    ui.toast(lay.final ? 'The final cards ♥' : `${g.title} complete! A chest of ${rewards.length} reasons ♥`, 2400);
+    setTimeout(() => ui.showCards(rewards.map(cardData), { seqLabel: lay.final ? 'Final cards ♥ ' : 'Chest ♥ ', onClose: () => { state = 'play'; afterRead(!!lay.final); if (lay.final) finale(); } }), 700);
+  } else if (lay.final) finale();
+}
+
+// the scooter ride ends at Big Pengu: after the final cards she is taken straight to him and the letter
+async function finale() {
+  if (!save.complete) { ui.toast('Almost there! Press U to see which stars are still dark ✦', 7000); return; }
+  state = 'mini'; input.clear(); // frozen while the screen is black
+  await ui.fade(true);
+  const h = layout.home; player.x = h.x; player.z = h.z - 12; player.gy = world.heightAt(player.x, player.z); player.vx = player.vz = 0; player.yaw = pathYaw(player.z); camYaw = pathYaw(player.z);
+  world.prewarm(player.x, player.z); state = 'play'; updateCamera(1, true);
+  await ui.fade(false);
+  startEnding();
 }
 
 // ---------------- ending ----------------

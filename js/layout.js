@@ -79,10 +79,10 @@ export function buildLayout(N) {
       cursor += 90;
     }
   }
-  const last = zones[zones.length - 1];
-  const homeZ = last.z1 - 14;
+  const last = zones[zones.length - 1], finalGate = gates.find((g) => g.after === zones.length - 1);
+  const homeZ = finalGate ? finalGate.z + 95 : last.z1 - 14; // the scooter ride ends at him
   const home = { x: pathX(homeZ), z: homeZ };
-  return { N, zones, gates, landmarks, cards, home, length: cursor, perZone, rewardPer };
+  return { N, zones, gates, landmarks, cards, home, length: finalGate ? homeZ + 70 : cursor, perZone, rewardPer };
 }
 
 // zone index + blend towards the neighbouring zone (for smooth lighting)

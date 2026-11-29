@@ -2,7 +2,7 @@
  "version": 1,
  "placeholder": false,
  "count": 112,
- "generated": "2026-11-28T23:08:51",
+ "generated": "2026-11-29T09:12:03",
  "cards": [
   {
    "n": 1,
@@ -474,6 +474,101 @@
   },
   {
    "n": 8,
+   "text": "I love you cause you are the best picklesh ball partner ever",
+   "photo": null,
+   "scene": {
+    "bg": "sky",
+    "hero": "🏓",
+    "actors": [
+     {
+      "e": "🥅",
+      "x": 50,
+      "y": 72,
+      "s": 2.4,
+      "o": 0.85
+     },
+     {
+      "e": "🏓",
+      "x": 16,
+      "y": 64,
+      "s": 2.4,
+      "a": "sway"
+     },
+     {
+      "e": "🏓",
+      "x": 84,
+      "y": 64,
+      "s": 2.4,
+      "a": "sway",
+      "flip": true,
+      "ad": 0.5
+     },
+     {
+      "e": "🟡",
+      "x": 22,
+      "y": 55,
+      "s": 0.9,
+      "m": {
+       "kf": [
+        {
+         "x": 22,
+         "y": 56
+        },
+        {
+         "x": 50,
+         "y": 24
+        },
+        {
+         "x": 78,
+         "y": 56
+        },
+        {
+         "x": 50,
+         "y": 24
+        },
+        {
+         "x": 22,
+         "y": 56
+        }
+       ],
+       "d": 2600,
+       "alt": false,
+       "ease": "ease-in-out",
+       "delay": 0
+      }
+     },
+     {
+      "e": "🥒",
+      "x": 50,
+      "y": 15,
+      "s": 1.6,
+      "a": "bounce"
+     },
+     {
+      "e": "🏆",
+      "x": 86,
+      "y": 24,
+      "s": 1.3,
+      "a": "float"
+     }
+    ],
+    "words": [
+     {
+      "t": "partners!",
+      "x": 50,
+      "y": 90,
+      "s": 1.1,
+      "a": "pop"
+     }
+    ],
+    "ground": [
+     "#9fd9a1",
+     30
+    ]
+   }
+  },
+  {
+   "n": 9,
    "text": "I love making you laugh",
    "photo": null,
    "scene": {
@@ -541,7 +636,7 @@
    }
   },
   {
-   "n": 9,
+   "n": 10,
    "text": "I love how how we can be silly together",
    "photo": null,
    "scene": {
@@ -606,7 +701,7 @@
    }
   },
   {
-   "n": 10,
+   "n": 11,
    "text": "I love you cause you also do gandhadang, katadang",
    "photo": null,
    "scene": {
@@ -674,7 +769,7 @@
    }
   },
   {
-   "n": 11,
+   "n": 12,
    "text": "I love you cause you smell my paddus from far awayy (you are my paddu detector)",
    "photo": null,
    "scene": {
@@ -824,7 +919,7 @@
    }
   },
   {
-   "n": 12,
+   "n": 13,
    "text": "I love you cause you are kurkure girl",
    "photo": null,
    "scene": {
@@ -881,7 +976,7 @@
    }
   },
   {
-   "n": 13,
+   "n": 14,
    "text": "I love how I can act like an idiot and you still love me",
    "photo": null,
    "scene": {
@@ -956,7 +1051,7 @@
    }
   },
   {
-   "n": 14,
+   "n": 15,
    "text": "I love you cause you like to finger my ass ( i really dont like that, mazzak hain yeh)",
    "photo": null,
    "scene": {
@@ -1013,7 +1108,7 @@
    }
   },
   {
-   "n": 15,
+   "n": 16,
    "text": "I love you cause you are competetive",
    "photo": null,
    "scene": {
@@ -1099,268 +1194,271 @@
    }
   },
   {
-   "n": 16,
-   "text": "I love you cause you are the best picklesh ball partner ever",
+   "n": 17,
+   "text": "I love that we take same bus somedays  to go to office",
    "photo": null,
    "scene": {
     "bg": "sky",
-    "hero": "🏓",
+    "hero": "🚌",
     "actors": [
      {
-      "e": "🥅",
+      "e": "🚌",
       "x": 50,
-      "y": 72,
-      "s": 2.4,
-      "o": 0.85
-     },
-     {
-      "e": "🏓",
-      "x": 16,
       "y": 64,
-      "s": 2.4,
-      "a": "sway"
-     },
-     {
-      "e": "🏓",
-      "x": 84,
-      "y": 64,
-      "s": 2.4,
-      "a": "sway",
-      "flip": true,
-      "ad": 0.5
-     },
-     {
-      "e": "🟡",
-      "x": 22,
-      "y": 55,
-      "s": 0.9,
+      "s": 3.6,
       "m": {
        "kf": [
         {
-         "x": 22,
-         "y": 56
+         "x": 50,
+         "y": 64
         },
         {
          "x": 50,
-         "y": 24
-        },
-        {
-         "x": 78,
-         "y": 56
+         "y": 65.5
         },
         {
          "x": 50,
-         "y": 24
-        },
-        {
-         "x": 22,
-         "y": 56
+         "y": 64
         }
        ],
-       "d": 2600,
+       "d": 520,
        "alt": false,
-       "ease": "ease-in-out",
+       "ease": "linear",
        "delay": 0
       }
      },
      {
-      "e": "🥒",
-      "x": 50,
-      "y": 15,
-      "s": 1.6,
-      "a": "bounce"
+      "e": "🙂",
+      "x": 44,
+      "y": 52,
+      "s": 1.1
      },
      {
-      "e": "🏆",
-      "x": 86,
-      "y": 24,
-      "s": 1.3,
+      "e": "😊",
+      "x": 56,
+      "y": 52,
+      "s": 1.1
+     },
+     {
+      "e": "🌳",
+      "x": 0,
+      "y": 72,
+      "s": 2.0,
+      "m": {
+       "kf": [
+        {
+         "x": 118,
+         "y": 72
+        },
+        {
+         "x": -18,
+         "y": 72
+        }
+       ],
+       "d": 3000,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "🌳",
+      "x": 0,
+      "y": 72,
+      "s": 2.0,
+      "m": {
+       "kf": [
+        {
+         "x": 118,
+         "y": 72
+        },
+        {
+         "x": -18,
+         "y": 72
+        }
+       ],
+       "d": 3000,
+       "ease": "linear",
+       "delay": 1500
+      }
+     },
+     {
+      "e": "🏢",
+      "x": 0,
+      "y": 52,
+      "s": 2.2,
+      "m": {
+       "kf": [
+        {
+         "x": 118,
+         "y": 52
+        },
+        {
+         "x": -18,
+         "y": 52
+        }
+       ],
+       "d": 6000,
+       "ease": "linear",
+       "delay": 800
+      }
+     },
+     {
+      "e": "☁️",
+      "x": 70,
+      "y": 16,
+      "s": 1.8,
       "a": "float"
      }
     ],
     "words": [
      {
-      "t": "partners!",
+      "t": "same bus today?",
       "x": 50,
-      "y": 90,
-      "s": 1.1,
-      "a": "pop"
+      "y": 91,
+      "s": 0.95,
+      "a": "pop",
+      "style": "bubble"
      }
     ],
     "ground": [
-     "#9fd9a1",
-     30
-    ]
-   }
-  },
-  {
-   "n": 17,
-   "text": "I love playing games with you, i prefer board games, we can also play hand games, cause u win them : )",
-   "photo": null,
-   "scene": {
-    "bg": "warm",
-    "hero": "🎲",
-    "actors": [
-     {
-      "e": "🎲",
-      "x": 20,
-      "y": 72,
-      "s": 2.2,
-      "m": {
-       "kf": [
-        {
-         "r": 0
-        },
-        {
-         "r": 360
-        }
-       ],
-       "d": 2600,
-       "ease": "ease-in-out"
-      }
-     },
-     {
-      "e": "♟️",
-      "x": 50,
-      "y": 74,
-      "s": 1.7,
-      "a": "bounce"
-     },
-     {
-      "e": "✊",
-      "x": 28,
-      "y": 38,
-      "s": 2.4,
-      "a": "shake"
-     },
-     {
-      "e": "✌️",
-      "x": 72,
-      "y": 38,
-      "s": 2.4,
-      "a": "shake",
-      "flip": true
-     },
-     {
-      "e": "🏆",
-      "x": 50,
-      "y": 16,
-      "s": 1.7,
-      "a": "pulse"
-     },
-     {
-      "e": "🃏",
-      "x": 82,
-      "y": 76,
-      "s": 1.6,
-      "a": "sway"
-     }
-    ],
-    "fx": {
-     "k": "confetti",
-     "n": 8
-    },
-    "words": [
-     {
-      "t": "you win (again) 😅",
-      "x": 50,
-      "y": 91,
-      "s": 0.9,
-      "a": "pop"
-     }
+     "#8e9aaf",
+     18
     ]
    }
   },
   {
    "n": 18,
-   "text": "I love that you go out of your comfort zone to do things rushed for me and do bhaag daud",
+   "text": "I love how we work at the same place",
    "photo": null,
    "scene": {
-    "bg": "sunny",
-    "hero": "🏃‍♀️",
+    "bg": "sky",
+    "hero": "💼",
     "actors": [
      {
-      "e": "🏃‍♀️",
+      "e": "🏢",
+      "x": 50,
+      "y": 38,
+      "s": 3.6,
+      "a": "breathe"
+     },
+     {
+      "e": "🧑‍💻",
+      "x": 26,
+      "y": 76,
+      "s": 1.9,
+      "a": "bounce"
+     },
+     {
+      "e": "👩‍💻",
+      "x": 74,
+      "y": 76,
+      "s": 1.9,
+      "a": "bounce",
+      "ad": 0.5
+     },
+     {
+      "e": "💞",
+      "x": 50,
+      "y": 78,
+      "s": 1.3,
+      "m": {
+       "kf": [
+        {
+         "x": 32,
+         "y": 78
+        },
+        {
+         "x": 68,
+         "y": 78
+        }
+       ],
+       "d": 1800,
+       "alt": true,
+       "ease": "ease-in-out",
+       "delay": 0
+      }
+     },
+     {
+      "e": "☕",
+      "x": 50,
+      "y": 90,
+      "s": 1.1,
+      "a": "float"
+     }
+    ],
+    "words": [
+     {
+      "t": "9 to 5, but with you",
+      "x": 50,
+      "y": 14,
+      "s": 0.85,
+      "a": "fade"
+     }
+    ]
+   }
+  },
+  {
+   "n": 19,
+   "text": "I love you cause you are my full chalant passenger princess",
+   "photo": null,
+   "scene": {
+    "bg": "sky",
+    "hero": "👸",
+    "actors": [
+     {
+      "e": "🚗",
       "x": 0,
-      "y": 66,
+      "y": 70,
       "s": 2.6,
       "m": {
        "kf": [
         {
          "x": -18,
-         "y": 66
+         "y": 70
         },
         {
          "x": 118,
-         "y": 66
+         "y": 70
         }
        ],
-       "d": 2400,
+       "d": 3800,
        "ease": "linear",
        "delay": 0
       }
      },
      {
-      "e": "🎁",
+      "e": "👸",
       "x": 0,
-      "y": 58,
-      "s": 1.3,
+      "y": 59,
+      "s": 1.6,
       "m": {
        "kf": [
         {
          "x": -18,
-         "y": 58
+         "y": 59
         },
         {
          "x": 118,
-         "y": 58
+         "y": 59
         }
        ],
-       "d": 2400,
+       "d": 3800,
        "ease": "linear",
        "delay": 0
       }
      },
      {
-      "e": "💨",
-      "x": 0,
-      "y": 70,
+      "e": "🎶",
+      "x": 30,
+      "y": 24,
       "s": 1.4,
-      "m": {
-       "kf": [
-        {
-         "x": -34,
-         "y": 70
-        },
-        {
-         "x": 102,
-         "y": 70
-        }
-       ],
-       "d": 2400,
-       "ease": "linear",
-       "delay": 0
-      }
+      "a": "pop"
      },
      {
-      "e": "⏱️",
-      "x": 18,
+      "e": "🌤️",
+      "x": 82,
       "y": 20,
       "s": 1.8,
-      "a": "shake"
-     },
-     {
-      "e": "🥹",
-      "x": 90,
-      "y": 62,
-      "s": 2.2,
-      "a": "bounce"
-     },
-     {
-      "e": "💦",
-      "x": 40,
-      "y": 40,
-      "s": 1.0,
       "a": "float"
      }
     ],
@@ -1370,117 +1468,200 @@
     },
     "words": [
      {
-      "t": "bhaag daud!",
-      "x": 52,
-      "y": 14,
-      "s": 1.3,
+      "t": "passenger princess",
+      "x": 50,
+      "y": 91,
+      "s": 0.95,
       "a": "pop"
      }
     ],
     "ground": [
-     "#ffe9c8",
-     20
-    ]
-   }
-  },
-  {
-   "n": 19,
-   "text": "I love how you explain me card games, even when you know I am gonna forget immediately",
-   "photo": null,
-   "scene": {
-    "bg": "warm",
-    "hero": "🃏",
-    "actors": [
-     {
-      "e": "😊",
-      "x": 24,
-      "y": 58,
-      "s": 2.6,
-      "a": "nod"
-     },
-     {
-      "e": "🃏",
-      "x": 50,
-      "y": 38,
-      "s": 2.4,
-      "a": "float"
-     },
-     {
-      "e": "♠️",
-      "x": 40,
-      "y": 78,
-      "s": 1.4,
-      "a": "bounce"
-     },
-     {
-      "e": "♥️",
-      "x": 52,
-      "y": 80,
-      "s": 1.4,
-      "a": "bounce",
-      "ad": 0.2
-     },
-     {
-      "e": "♦️",
-      "x": 64,
-      "y": 78,
-      "s": 1.4,
-      "a": "bounce",
-      "ad": 0.4
-     },
-     {
-      "e": "🤔",
-      "x": 78,
-      "y": 58,
-      "s": 2.6,
-      "a": "sway"
-     },
-     {
-      "e": "🧠",
-      "x": 78,
-      "y": 28,
-      "s": 1.6,
-      "m": {
-       "kf": [
-        {
-         "o": 1,
-         "t": 0
-        },
-        {
-         "o": 1,
-         "t": 0.3
-        },
-        {
-         "o": 0,
-         "t": 0.6
-        },
-        {
-         "o": 0,
-         "t": 0.9
-        },
-        {
-         "o": 1,
-         "t": 1
-        }
-       ],
-       "d": 4000
-      }
-     }
-    ],
-    "words": [
-     {
-      "t": "…wait, how do I play?",
-      "x": 50,
-      "y": 92,
-      "s": 0.82,
-      "a": "pop",
-      "style": "bubble"
-     }
+     "#8e9aaf",
+     24
     ]
    }
   },
   {
    "n": 20,
+   "text": "I love you cause you took me too Din Tai Fung (are u DTF :) )",
+   "photo": null,
+   "scene": {
+    "bg": "warm",
+    "hero": "🥟",
+    "actors": [
+     {
+      "e": "🧺",
+      "x": 52,
+      "y": 74,
+      "s": 3.0
+     },
+     {
+      "e": "🥟",
+      "x": 52,
+      "y": 56,
+      "s": 3.0,
+      "a": "bounce"
+     },
+     {
+      "e": "🥢",
+      "x": 76,
+      "y": 40,
+      "s": 2.2,
+      "m": {
+       "kf": [
+        {
+         "x": 76,
+         "y": 54
+        },
+        {
+         "x": 64,
+         "y": 36
+        }
+       ],
+       "d": 1700,
+       "alt": true,
+       "ease": "ease-in-out",
+       "delay": 0
+      }
+     },
+     {
+      "e": "😏",
+      "x": 20,
+      "y": 40,
+      "s": 2.2,
+      "a": "pulse"
+     }
+    ],
+    "fx": {
+     "k": "steam"
+    },
+    "words": [
+     {
+      "t": "DTF?",
+      "x": 20,
+      "y": 16,
+      "s": 1.2,
+      "a": "pop"
+     },
+     {
+      "t": "😉",
+      "x": 34,
+      "y": 20,
+      "s": 1.0,
+      "a": "pop",
+      "ad": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "n": 21,
+   "text": "I love you cause you are the best trip planner. All days successfull !!",
+   "photo": null,
+   "scene": {
+    "bg": "sky",
+    "hero": "🗺️",
+    "actors": [
+     {
+      "e": "🗺️",
+      "x": 50,
+      "y": 58,
+      "s": 3.4,
+      "a": "float"
+     },
+     {
+      "e": "✈️",
+      "x": 0,
+      "y": 22,
+      "s": 1.5,
+      "m": {
+       "kf": [
+        {
+         "x": -14,
+         "y": 22
+        },
+        {
+         "x": 114,
+         "y": 16
+        }
+       ],
+       "d": 5200,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "🧳",
+      "x": 20,
+      "y": 80,
+      "s": 1.7,
+      "a": "bounce"
+     },
+     {
+      "e": "📍",
+      "x": 36,
+      "y": 52,
+      "s": 1.2,
+      "a": "bounce"
+     },
+     {
+      "e": "📍",
+      "x": 62,
+      "y": 62,
+      "s": 1.2,
+      "a": "bounce",
+      "ad": 0.4
+     },
+     {
+      "e": "✅",
+      "x": 20,
+      "y": 14,
+      "s": 1.1,
+      "a": "pop",
+      "ad": 0
+     },
+     {
+      "e": "✅",
+      "x": 40,
+      "y": 14,
+      "s": 1.1,
+      "a": "pop",
+      "ad": 0.5
+     },
+     {
+      "e": "✅",
+      "x": 60,
+      "y": 14,
+      "s": 1.1,
+      "a": "pop",
+      "ad": 1.0
+     },
+     {
+      "e": "✅",
+      "x": 80,
+      "y": 14,
+      "s": 1.1,
+      "a": "pop",
+      "ad": 1.5
+     }
+    ],
+    "fx": {
+     "k": "clouds",
+     "n": 4
+    },
+    "words": [
+     {
+      "t": "all days ✔",
+      "x": 70,
+      "y": 90,
+      "s": 0.9,
+      "a": "fade"
+     }
+    ]
+   }
+  },
+  {
+   "n": 22,
    "text": "I love you cause you give good head scratches",
    "photo": null,
    "scene": {
@@ -1548,7 +1729,7 @@
    }
   },
   {
-   "n": 21,
+   "n": 23,
    "text": "I love that you give good massages, full body massages, and scratches",
    "photo": null,
    "scene": {
@@ -1644,7 +1825,7 @@
    }
   },
   {
-   "n": 22,
+   "n": 24,
    "text": "I love you cause you take care of both of our health. ek tablet mushkil khatam, mera sasta nuske wala doctor",
    "photo": null,
    "scene": {
@@ -1724,7 +1905,7 @@
    }
   },
   {
-   "n": 23,
+   "n": 25,
    "text": "I love you cause you snort vicks or pain balm before sleeping like me",
    "photo": null,
    "scene": {
@@ -1811,7 +1992,7 @@
    }
   },
   {
-   "n": 24,
+   "n": 26,
    "text": "I love that you drink protein shake only when I make it for you",
    "photo": null,
    "scene": {
@@ -1879,7 +2060,7 @@
    }
   },
   {
-   "n": 25,
+   "n": 27,
    "text": "I love that you help me with my chores",
    "photo": null,
    "scene": {
@@ -1952,7 +2133,7 @@
    }
   },
   {
-   "n": 26,
+   "n": 28,
    "text": "I love that you are ready to help everyone if you have the bandwidth",
    "photo": null,
    "scene": {
@@ -2070,7 +2251,87 @@
    }
   },
   {
-   "n": 27,
+   "n": 29,
+   "text": "I love that you love me even when I am not upto your expectation of fitness",
+   "photo": null,
+   "scene": {
+    "bg": "sunny",
+    "hero": "🏃‍♀️",
+    "actors": [
+     {
+      "e": "🏃‍♀️",
+      "x": 22,
+      "y": 62,
+      "s": 2.4,
+      "m": {
+       "kf": [
+        {
+         "x": 14,
+         "y": 62
+        },
+        {
+         "x": 38,
+         "y": 62
+        }
+       ],
+       "d": 1000,
+       "alt": true,
+       "ease": "ease-in-out",
+       "delay": 0
+      }
+     },
+     {
+      "e": "😅",
+      "x": 74,
+      "y": 60,
+      "s": 2.9,
+      "a": "wiggle"
+     },
+     {
+      "e": "🍕",
+      "x": 90,
+      "y": 80,
+      "s": 1.3,
+      "a": "bounce"
+     },
+     {
+      "e": "🛋️",
+      "x": 82,
+      "y": 80,
+      "s": 1.6
+     },
+     {
+      "e": "💖",
+      "x": 50,
+      "y": 30,
+      "s": 2.1,
+      "a": "beat"
+     },
+     {
+      "e": "🏋️",
+      "x": 24,
+      "y": 86,
+      "s": 1.5,
+      "a": "bounce"
+     }
+    ],
+    "fx": {
+     "k": "sparkle",
+     "n": 6
+    },
+    "words": [
+     {
+      "t": "still loved ♥",
+      "x": 50,
+      "y": 91,
+      "s": 1.1,
+      "a": "pop"
+     }
+    ]
+   }
+  },
+  {
+   "n": 30,
    "text": "I love you cause you are my tasty tasty eating partner in crime",
    "photo": null,
    "scene": {
@@ -2329,7 +2590,7 @@
    }
   },
   {
-   "n": 28,
+   "n": 31,
    "text": "I love you cause you are the best desi food cook ever",
    "photo": null,
    "scene": {
@@ -2409,7 +2670,7 @@
    }
   },
   {
-   "n": 29,
+   "n": 32,
    "text": "I love you cause you make me taste nice nice things",
    "photo": null,
    "scene": {
@@ -2547,7 +2808,7 @@
    }
   },
   {
-   "n": 30,
+   "n": 33,
    "text": "I love you cause take me to eat nice nice ice creams, venchi",
    "photo": null,
    "scene": {
@@ -2621,7 +2882,7 @@
    }
   },
   {
-   "n": 31,
+   "n": 34,
    "text": "I love  sharing boba 1 by 2 with you",
    "photo": null,
    "scene": {
@@ -2718,7 +2979,7 @@
    }
   },
   {
-   "n": 32,
+   "n": 35,
    "text": "I love you how you have started liking thai",
    "photo": null,
    "scene": {
@@ -2798,7 +3059,7 @@
    }
   },
   {
-   "n": 33,
+   "n": 36,
    "text": "I love that you are my rosogulla",
    "photo": null,
    "scene": {
@@ -2926,460 +3187,85 @@
    }
   },
   {
-   "n": 34,
-   "text": "I love you cause you never rush into anything, you are chillax bebu",
+   "n": 37,
+   "text": "I love playing games with you, i prefer board games, we can also play hand games, cause u win them : )",
    "photo": null,
    "scene": {
-    "bg": "mint",
-    "hero": "🐢",
+    "bg": "warm",
+    "hero": "🎲",
     "actors": [
      {
-      "e": "☀️",
+      "e": "🎲",
       "x": 20,
-      "y": 18,
-      "s": 1.8,
-      "a": "spin"
-     },
-     {
-      "e": "🌴",
-      "x": 84,
-      "y": 50,
-      "s": 2.8,
-      "a": "sway"
-     },
-     {
-      "e": "🍹",
-      "x": 16,
-      "y": 70,
-      "s": 1.5,
-      "a": "float"
-     },
-     {
-      "e": "😎",
-      "x": 50,
-      "y": 24,
-      "s": 1.8,
-      "a": "sway"
-     },
-     {
-      "e": "🐢",
-      "x": 0,
       "y": 72,
       "s": 2.2,
-      "m": {
-       "kf": [
-        {
-         "x": -14,
-         "y": 72
-        },
-        {
-         "x": 114,
-         "y": 72
-        }
-       ],
-       "d": 16000,
-       "ease": "linear",
-       "delay": 0
-      }
-     }
-    ],
-    "words": [
-     {
-      "t": "chillax…",
-      "x": 50,
-      "y": 91,
-      "s": 1.0,
-      "a": "fade"
-     }
-    ],
-    "ground": [
-     "#ffe6b3",
-     24
-    ]
-   }
-  },
-  {
-   "n": 35,
-   "text": "I love you cause you are the best patient person in the whole world.",
-   "photo": null,
-   "scene": {
-    "bg": "mint",
-    "hero": "🧘‍♀️",
-    "actors": [
-     {
-      "e": "🧘‍♀️",
-      "x": 50,
-      "y": 56,
-      "s": 2.8,
-      "a": "breathe"
-     },
-     {
-      "e": "⏳",
-      "x": 82,
-      "y": 26,
-      "s": 1.5,
       "m": {
        "kf": [
         {
          "r": 0
         },
         {
-         "r": 180
+         "r": 360
         }
        ],
-       "d": 4000,
-       "ease": "ease-in-out",
-       "alt": false
+       "d": 2600,
+       "ease": "ease-in-out"
       }
      },
      {
-      "e": "🦋",
-      "x": 0,
-      "y": 30,
-      "s": 1.2,
-      "m": {
-       "kf": [
-        {
-         "x": -10,
-         "y": 36
-        },
-        {
-         "x": 35,
-         "y": 22
-        },
-        {
-         "x": 65,
-         "y": 40
-        },
-        {
-         "x": 112,
-         "y": 26
-        }
-       ],
-       "d": 15000,
-       "alt": false,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "🌿",
-      "x": 16,
-      "y": 76,
-      "s": 1.5,
-      "a": "sway"
-     },
-     {
-      "e": "🌿",
-      "x": 86,
-      "y": 78,
-      "s": 1.5,
-      "a": "sway",
-      "ad": 0.6
-     }
-    ],
-    "fx": {
-     "k": "petals",
-     "g": [
-      "🍃",
-      "🌿",
-      "✨"
-     ],
-     "n": 7
-    },
-    "words": [
-     {
-      "t": "patience…",
+      "e": "♟️",
       "x": 50,
-      "y": 15,
-      "s": 1.0,
-      "a": "fade"
-     }
-    ],
-    "ground": [
-     "#bfe8c8",
-     24
-    ]
-   }
-  },
-  {
-   "n": 36,
-   "text": "I love going to national parks with you",
-   "photo": null,
-   "scene": {
-    "bg": "mint",
-    "hero": "🏞️",
-    "actors": [
-     {
-      "e": "🏔️",
-      "x": 50,
-      "y": 34,
-      "s": 3.8
-     },
-     {
-      "e": "🌲",
-      "x": 14,
-      "y": 62,
-      "s": 2.4,
-      "a": "sway"
-     },
-     {
-      "e": "🌲",
-      "x": 86,
-      "y": 62,
-      "s": 2.4,
-      "a": "sway",
-      "ad": 0.6
-     },
-     {
-      "e": "🦌",
-      "x": 0,
-      "y": 80,
+      "y": 74,
       "s": 1.7,
-      "m": {
-       "kf": [
-        {
-         "x": -14,
-         "y": 80
-        },
-        {
-         "x": 114,
-         "y": 80
-        }
-       ],
-       "d": 14000,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "🥾",
-      "x": 32,
-      "y": 78,
-      "s": 1.5,
       "a": "bounce"
      },
      {
-      "e": "🏕️",
-      "x": 68,
-      "y": 74,
+      "e": "✊",
+      "x": 28,
+      "y": 38,
+      "s": 2.4,
+      "a": "shake"
+     },
+     {
+      "e": "✌️",
+      "x": 72,
+      "y": 38,
+      "s": 2.4,
+      "a": "shake",
+      "flip": true
+     },
+     {
+      "e": "🏆",
+      "x": 50,
+      "y": 16,
       "s": 1.7,
       "a": "pulse"
      },
      {
-      "e": "☀️",
+      "e": "🃏",
       "x": 82,
-      "y": 14,
+      "y": 76,
       "s": 1.6,
-      "a": "spin"
+      "a": "sway"
      }
     ],
     "fx": {
-     "k": "clouds",
-     "n": 3
+     "k": "confetti",
+     "n": 8
     },
     "words": [
      {
-      "t": "national parks",
+      "t": "you win (again) 😅",
       "x": 50,
-      "y": 12,
-      "s": 1.0,
-      "a": "fade"
-     }
-    ],
-    "ground": [
-     "#bfe8c8",
-     26
-    ]
-   }
-  },
-  {
-   "n": 37,
-   "text": "I love you cause you are the best trip planner. All days successfull !!",
-   "photo": null,
-   "scene": {
-    "bg": "sky",
-    "hero": "🗺️",
-    "actors": [
-     {
-      "e": "🗺️",
-      "x": 50,
-      "y": 58,
-      "s": 3.4,
-      "a": "float"
-     },
-     {
-      "e": "✈️",
-      "x": 0,
-      "y": 22,
-      "s": 1.5,
-      "m": {
-       "kf": [
-        {
-         "x": -14,
-         "y": 22
-        },
-        {
-         "x": 114,
-         "y": 16
-        }
-       ],
-       "d": 5200,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "🧳",
-      "x": 20,
-      "y": 80,
-      "s": 1.7,
-      "a": "bounce"
-     },
-     {
-      "e": "📍",
-      "x": 36,
-      "y": 52,
-      "s": 1.2,
-      "a": "bounce"
-     },
-     {
-      "e": "📍",
-      "x": 62,
-      "y": 62,
-      "s": 1.2,
-      "a": "bounce",
-      "ad": 0.4
-     },
-     {
-      "e": "✅",
-      "x": 20,
-      "y": 14,
-      "s": 1.1,
-      "a": "pop",
-      "ad": 0
-     },
-     {
-      "e": "✅",
-      "x": 40,
-      "y": 14,
-      "s": 1.1,
-      "a": "pop",
-      "ad": 0.5
-     },
-     {
-      "e": "✅",
-      "x": 60,
-      "y": 14,
-      "s": 1.1,
-      "a": "pop",
-      "ad": 1.0
-     },
-     {
-      "e": "✅",
-      "x": 80,
-      "y": 14,
-      "s": 1.1,
-      "a": "pop",
-      "ad": 1.5
-     }
-    ],
-    "fx": {
-     "k": "clouds",
-     "n": 4
-    },
-    "words": [
-     {
-      "t": "all days ✔",
-      "x": 70,
-      "y": 90,
+      "y": 91,
       "s": 0.9,
-      "a": "fade"
+      "a": "pop"
      }
     ]
    }
   },
   {
    "n": 38,
-   "text": "I love all the memories we still have yet to make",
-   "photo": null,
-   "scene": {
-    "bg": "dusk",
-    "hero": "📸",
-    "actors": [
-     {
-      "e": "📸",
-      "x": 18,
-      "y": 66,
-      "s": 2.3,
-      "a": "pop"
-     },
-     {
-      "e": "🖼️",
-      "x": 44,
-      "y": 40,
-      "s": 2.1,
-      "a": "pop",
-      "ad": 0
-     },
-     {
-      "e": "🖼️",
-      "x": 66,
-      "y": 62,
-      "s": 2.1,
-      "a": "pop",
-      "ad": 0.8
-     },
-     {
-      "e": "🖼️",
-      "x": 82,
-      "y": 34,
-      "s": 2.1,
-      "a": "pop",
-      "ad": 1.6
-     },
-     {
-      "e": "💞",
-      "x": 44,
-      "y": 40,
-      "s": 0.9,
-      "a": "beat",
-      "ad": 0.4
-     },
-     {
-      "e": "🌅",
-      "x": 66,
-      "y": 62,
-      "s": 0.9,
-      "a": "pulse",
-      "ad": 1.2
-     },
-     {
-      "e": "✈️",
-      "x": 82,
-      "y": 34,
-      "s": 0.9,
-      "a": "float",
-      "ad": 2.0
-     }
-    ],
-    "fx": {
-     "k": "stars",
-     "n": 10
-    },
-    "words": [
-     {
-      "t": "yet to come…",
-      "x": 50,
-      "y": 91,
-      "s": 1.0,
-      "a": "fade"
-     }
-    ]
-   }
-  },
-  {
-   "n": 39,
    "text": "I love you cause have very aesthetic fashion sense. you improve me too",
    "photo": null,
    "scene": {
@@ -3532,7 +3418,7 @@
    }
   },
   {
-   "n": 40,
+   "n": 39,
    "text": "I love that you do matchy matchy fits with me",
    "photo": null,
    "scene": {
@@ -3601,7 +3487,7 @@
    }
   },
   {
-   "n": 41,
+   "n": 40,
    "text": "I love you cause everything you wear, it looks so good",
    "photo": null,
    "scene": {
@@ -3774,7 +3660,7 @@
    }
   },
   {
-   "n": 42,
+   "n": 41,
    "text": "I love you cause you are also sneakerhead",
    "photo": null,
    "scene": {
@@ -3836,7 +3722,7 @@
    }
   },
   {
-   "n": 43,
+   "n": 42,
    "text": "I love you cause you click banger photos",
    "photo": null,
    "scene": {
@@ -3887,7 +3773,7 @@
    }
   },
   {
-   "n": 44,
+   "n": 43,
    "text": "I love you cause you are favourite reel maker, pro instagrammer",
    "photo": null,
    "scene": {
@@ -3951,7 +3837,7 @@
    }
   },
   {
-   "n": 45,
+   "n": 44,
    "text": "I love you cause you have best gobu bum, yumm",
    "photo": null,
    "scene": {
@@ -4015,7 +3901,7 @@
    }
   },
   {
-   "n": 46,
+   "n": 45,
    "text": "I love you cause the way you smell like shea butter",
    "photo": null,
    "scene": {
@@ -4073,7 +3959,7 @@
    }
   },
   {
-   "n": 47,
+   "n": 46,
    "text": "I love you cause have awesome artistic skills and make me nice nice cards",
    "photo": null,
    "scene": {
@@ -4182,7 +4068,7 @@
    }
   },
   {
-   "n": 48,
+   "n": 47,
    "text": "I love that you are an awesome singer, bhale hi tum mere liye gata nahi, but still very cool singer.",
    "photo": null,
    "scene": {
@@ -4233,7 +4119,7 @@
    }
   },
   {
-   "n": 49,
+   "n": 48,
    "text": "I love that you are a goodie but oldie in song genre",
    "photo": null,
    "scene": {
@@ -4297,7 +4183,7 @@
    }
   },
   {
-   "n": 50,
+   "n": 49,
    "text": "I love how you are so smart, but act thodu budhu to me, my smarty babdu",
    "photo": null,
    "scene": {
@@ -4518,7 +4404,7 @@
    }
   },
   {
-   "n": 51,
+   "n": 50,
    "text": "I love how can instantly catch my bluff, muh ko dekhke boldeta tum",
    "photo": null,
    "scene": {
@@ -4594,7 +4480,7 @@
    }
   },
   {
-   "n": 52,
+   "n": 51,
    "text": "I love you how you ask me for advice and follow it a good number of times",
    "photo": null,
    "scene": {
@@ -4668,7 +4554,7 @@
    }
   },
   {
-   "n": 53,
+   "n": 52,
    "text": "I love you cause you are humble",
    "photo": null,
    "scene": {
@@ -4721,7 +4607,7 @@
    }
   },
   {
-   "n": 54,
+   "n": 53,
    "text": "I love you cause you never lie",
    "photo": null,
    "scene": {
@@ -4793,145 +4679,344 @@
    }
   },
   {
-   "n": 55,
-   "text": "I love you cause you always support me and push me to be the best person I can",
+   "n": 54,
+   "text": "I love you cause you never rush into anything, you are chillax bebu",
    "photo": null,
    "scene": {
-    "bg": "sunrise",
-    "hero": "🧗‍♀️",
+    "bg": "mint",
+    "hero": "🐢",
     "actors": [
      {
-      "e": "⛰️",
-      "x": 64,
-      "y": 52,
-      "s": 4.4
+      "e": "☀️",
+      "x": 20,
+      "y": 18,
+      "s": 1.8,
+      "a": "spin"
      },
      {
-      "e": "🚩",
-      "x": 71,
-      "y": 25,
-      "s": 1.4,
+      "e": "🌴",
+      "x": 84,
+      "y": 50,
+      "s": 2.8,
       "a": "sway"
      },
      {
-      "e": "🧗‍♀️",
-      "x": 30,
-      "y": 78,
+      "e": "🍹",
+      "x": 16,
+      "y": 70,
+      "s": 1.5,
+      "a": "float"
+     },
+     {
+      "e": "😎",
+      "x": 50,
+      "y": 24,
       "s": 1.8,
+      "a": "sway"
+     },
+     {
+      "e": "🐢",
+      "x": 0,
+      "y": 72,
+      "s": 2.2,
       "m": {
        "kf": [
         {
-         "x": 32,
-         "y": 80
+         "x": -14,
+         "y": 72
         },
         {
-         "x": 62,
-         "y": 36
+         "x": 114,
+         "y": 72
         }
        ],
-       "d": 4400,
-       "alt": true,
+       "d": 16000,
+       "ease": "linear",
+       "delay": 0
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": "chillax…",
+      "x": 50,
+      "y": 91,
+      "s": 1.0,
+      "a": "fade"
+     }
+    ],
+    "ground": [
+     "#ffe6b3",
+     24
+    ]
+   }
+  },
+  {
+   "n": 55,
+   "text": "I love you cause you are the best patient person in the whole world.",
+   "photo": null,
+   "scene": {
+    "bg": "mint",
+    "hero": "🧘‍♀️",
+    "actors": [
+     {
+      "e": "🧘‍♀️",
+      "x": 50,
+      "y": 56,
+      "s": 2.8,
+      "a": "breathe"
+     },
+     {
+      "e": "⏳",
+      "x": 82,
+      "y": 26,
+      "s": 1.5,
+      "m": {
+       "kf": [
+        {
+         "r": 0
+        },
+        {
+         "r": 180
+        }
+       ],
+       "d": 4000,
        "ease": "ease-in-out",
+       "alt": false
+      }
+     },
+     {
+      "e": "🦋",
+      "x": 0,
+      "y": 30,
+      "s": 1.2,
+      "m": {
+       "kf": [
+        {
+         "x": -10,
+         "y": 36
+        },
+        {
+         "x": 35,
+         "y": 22
+        },
+        {
+         "x": 65,
+         "y": 40
+        },
+        {
+         "x": 112,
+         "y": 26
+        }
+       ],
+       "d": 15000,
+       "alt": false,
+       "ease": "linear",
        "delay": 0
       }
      },
      {
-      "e": "🙌",
-      "x": 20,
-      "y": 80,
-      "s": 1.8,
-      "a": "bounce"
+      "e": "🌿",
+      "x": 16,
+      "y": 76,
+      "s": 1.5,
+      "a": "sway"
      },
      {
-      "e": "📣",
+      "e": "🌿",
       "x": 86,
-      "y": 80,
+      "y": 78,
       "s": 1.5,
-      "a": "shake"
+      "a": "sway",
+      "ad": 0.6
      }
     ],
     "fx": {
-     "k": "sparkle"
+     "k": "petals",
+     "g": [
+      "🍃",
+      "🌿",
+      "✨"
+     ],
+     "n": 7
     },
     "words": [
      {
-      "t": "you got this!",
-      "x": 30,
-      "y": 14,
-      "s": 1.15,
-      "a": "pop"
+      "t": "patience…",
+      "x": 50,
+      "y": 15,
+      "s": 1.0,
+      "a": "fade"
      }
     ],
     "ground": [
-     "#fff0dc",
-     20
+     "#bfe8c8",
+     24
     ]
    }
   },
   {
    "n": 56,
-   "text": "I love you cause you never give up on me",
+   "text": "I love going to national parks with you",
    "photo": null,
    "scene": {
-    "bg": "sunrise",
-    "hero": "🌅",
+    "bg": "mint",
+    "hero": "🏞️",
     "actors": [
      {
-      "e": "🌅",
+      "e": "🏔️",
       "x": 50,
-      "y": 70,
-      "s": 5.2,
+      "y": 34,
+      "s": 3.8
+     },
+     {
+      "e": "🌲",
+      "x": 14,
+      "y": 62,
+      "s": 2.4,
+      "a": "sway"
+     },
+     {
+      "e": "🌲",
+      "x": 86,
+      "y": 62,
+      "s": 2.4,
+      "a": "sway",
+      "ad": 0.6
+     },
+     {
+      "e": "🦌",
+      "x": 0,
+      "y": 80,
+      "s": 1.7,
       "m": {
        "kf": [
         {
-         "y": 82
+         "x": -14,
+         "y": 80
         },
         {
-         "y": 64
+         "x": 114,
+         "y": 80
         }
        ],
-       "d": 6000,
-       "alt": true,
-       "ease": "ease-in-out"
+       "d": 14000,
+       "ease": "linear",
+       "delay": 0
       }
      },
      {
-      "e": "🤝",
-      "x": 50,
-      "y": 56,
-      "s": 2.5,
+      "e": "🥾",
+      "x": 32,
+      "y": 78,
+      "s": 1.5,
+      "a": "bounce"
+     },
+     {
+      "e": "🏕️",
+      "x": 68,
+      "y": 74,
+      "s": 1.7,
       "a": "pulse"
      },
      {
-      "e": "💖",
-      "x": 50,
-      "y": 26,
+      "e": "☀️",
+      "x": 82,
+      "y": 14,
       "s": 1.6,
-      "a": "beat"
-     },
-     {
-      "e": "✨",
-      "x": 20,
-      "y": 30,
-      "s": 1.2,
-      "a": "pulse"
-     },
-     {
-      "e": "✨",
-      "x": 80,
-      "y": 36,
-      "s": 1.1,
-      "a": "pulse",
-      "ad": 0.6
+      "a": "spin"
      }
     ],
     "fx": {
-     "k": "sparkle",
-     "n": 6
+     "k": "clouds",
+     "n": 3
     },
     "words": [
      {
-      "t": "still here",
+      "t": "national parks",
+      "x": 50,
+      "y": 12,
+      "s": 1.0,
+      "a": "fade"
+     }
+    ],
+    "ground": [
+     "#bfe8c8",
+     26
+    ]
+   }
+  },
+  {
+   "n": 57,
+   "text": "I love all the memories we still have yet to make",
+   "photo": null,
+   "scene": {
+    "bg": "dusk",
+    "hero": "📸",
+    "actors": [
+     {
+      "e": "📸",
+      "x": 18,
+      "y": 66,
+      "s": 2.3,
+      "a": "pop"
+     },
+     {
+      "e": "🖼️",
+      "x": 44,
+      "y": 40,
+      "s": 2.1,
+      "a": "pop",
+      "ad": 0
+     },
+     {
+      "e": "🖼️",
+      "x": 66,
+      "y": 62,
+      "s": 2.1,
+      "a": "pop",
+      "ad": 0.8
+     },
+     {
+      "e": "🖼️",
+      "x": 82,
+      "y": 34,
+      "s": 2.1,
+      "a": "pop",
+      "ad": 1.6
+     },
+     {
+      "e": "💞",
+      "x": 44,
+      "y": 40,
+      "s": 0.9,
+      "a": "beat",
+      "ad": 0.4
+     },
+     {
+      "e": "🌅",
+      "x": 66,
+      "y": 62,
+      "s": 0.9,
+      "a": "pulse",
+      "ad": 1.2
+     },
+     {
+      "e": "✈️",
+      "x": 82,
+      "y": 34,
+      "s": 0.9,
+      "a": "float",
+      "ad": 2.0
+     }
+    ],
+    "fx": {
+     "k": "stars",
+     "n": 10
+    },
+    "words": [
+     {
+      "t": "yet to come…",
       "x": 50,
       "y": 91,
       "s": 1.0,
@@ -4941,240 +5026,71 @@
    }
   },
   {
-   "n": 57,
-   "text": "I love how you come to support in my every new or big thing",
+   "n": 58,
+   "text": "I love that you are my moon",
    "photo": null,
    "scene": {
-    "bg": "sunny",
-    "hero": "🚀",
+    "bg": "night",
+    "hero": "🌙",
     "actors": [
      {
-      "e": "🚀",
+      "e": "🌙",
       "x": 50,
-      "y": 70,
-      "s": 2.6,
-      "m": {
-       "kf": [
-        {
-         "x": 50,
-         "y": 78
-        },
-        {
-         "x": 50,
-         "y": 24
-        }
-       ],
-       "d": 3200,
-       "alt": false,
-       "ease": "ease-in",
-       "delay": 0
-      }
+      "y": 38,
+      "s": 4.4,
+      "a": "sway"
      },
      {
-      "e": "👏",
-      "x": 22,
-      "y": 80,
-      "s": 1.9,
-      "a": "bounce"
-     },
-     {
-      "e": "📣",
-      "x": 80,
-      "y": 80,
-      "s": 1.8,
-      "a": "shake"
-     },
-     {
-      "e": "🙋‍♀️",
+      "e": "🐧",
       "x": 50,
-      "y": 82,
-      "s": 2.0,
-      "a": "bounce",
-      "ad": 0.3
+      "y": 80,
+      "s": 2.2,
+      "a": "look"
      },
      {
       "e": "⭐",
-      "x": 20,
-      "y": 24,
-      "s": 1.3,
+      "x": 18,
+      "y": 22,
+      "s": 1.2,
       "a": "pulse"
+     },
+     {
+      "e": "⭐",
+      "x": 84,
+      "y": 30,
+      "s": 1.0,
+      "a": "pulse",
+      "ad": 0.7
+     },
+     {
+      "e": "✨",
+      "x": 74,
+      "y": 16,
+      "s": 1.0,
+      "a": "pulse",
+      "ad": 0.3
      }
     ],
     "fx": {
-     "k": "confetti",
-     "n": 12
+     "k": "stars"
     },
     "words": [
      {
-      "t": "front row!",
+      "t": "my moon",
       "x": 50,
       "y": 12,
       "s": 1.1,
-      "a": "pop"
+      "a": "fade"
      }
     ],
     "ground": [
-     "#ffe9c8",
-     16
-    ]
-   }
-  },
-  {
-   "n": 58,
-   "text": "I love that you love me even when I am not upto your expectation of fitness",
-   "photo": null,
-   "scene": {
-    "bg": "sunny",
-    "hero": "🏃‍♀️",
-    "actors": [
-     {
-      "e": "🏃‍♀️",
-      "x": 22,
-      "y": 62,
-      "s": 2.4,
-      "m": {
-       "kf": [
-        {
-         "x": 14,
-         "y": 62
-        },
-        {
-         "x": 38,
-         "y": 62
-        }
-       ],
-       "d": 1000,
-       "alt": true,
-       "ease": "ease-in-out",
-       "delay": 0
-      }
-     },
-     {
-      "e": "😅",
-      "x": 74,
-      "y": 60,
-      "s": 2.9,
-      "a": "wiggle"
-     },
-     {
-      "e": "🍕",
-      "x": 90,
-      "y": 80,
-      "s": 1.3,
-      "a": "bounce"
-     },
-     {
-      "e": "🛋️",
-      "x": 82,
-      "y": 80,
-      "s": 1.6
-     },
-     {
-      "e": "💖",
-      "x": 50,
-      "y": 30,
-      "s": 2.1,
-      "a": "beat"
-     },
-     {
-      "e": "🏋️",
-      "x": 24,
-      "y": 86,
-      "s": 1.5,
-      "a": "bounce"
-     }
-    ],
-    "fx": {
-     "k": "sparkle",
-     "n": 6
-    },
-    "words": [
-     {
-      "t": "still loved ♥",
-      "x": 50,
-      "y": 91,
-      "s": 1.1,
-      "a": "pop"
-     }
+     "#e8f3ff",
+     18
     ]
    }
   },
   {
    "n": 59,
-   "text": "I love that you explain such hard math and stats concepts to me from work like its ez pz, my smarty pants",
-   "photo": null,
-   "scene": {
-    "bg": "sky",
-    "hero": "📊",
-    "actors": [
-     {
-      "e": "🤓",
-      "x": 24,
-      "y": 62,
-      "s": 2.6,
-      "a": "nod"
-     },
-     {
-      "e": "📊",
-      "x": 62,
-      "y": 40,
-      "s": 2.8,
-      "a": "float"
-     },
-     {
-      "e": "📈",
-      "x": 80,
-      "y": 72,
-      "s": 1.8,
-      "a": "bounce"
-     },
-     {
-      "e": "➗",
-      "x": 84,
-      "y": 20,
-      "s": 1.5,
-      "a": "spin"
-     },
-     {
-      "e": "🧠",
-      "x": 40,
-      "y": 24,
-      "s": 1.6,
-      "a": "pulse"
-     },
-     {
-      "e": "😎",
-      "x": 22,
-      "y": 26,
-      "s": 1.3,
-      "a": "wiggle"
-     }
-    ],
-    "fx": {
-     "k": "sparkle",
-     "n": 6
-    },
-    "words": [
-     {
-      "t": "ez pz!",
-      "x": 40,
-      "y": 88,
-      "s": 1.2,
-      "a": "pop",
-      "style": "bubble"
-     },
-     {
-      "t": "smarty pants",
-      "x": 78,
-      "y": 92,
-      "s": 0.8,
-      "a": "fade"
-     }
-    ]
-   }
-  },
-  {
-   "n": 60,
    "text": "I love that you make very tasty tasty food and be my khabdu babdu partner",
    "photo": null,
    "scene": {
@@ -5271,7 +5187,7 @@
    }
   },
   {
-   "n": 61,
+   "n": 60,
    "text": "I love that you make the nicest tiramisu, although mere liye kabhi banaya nahi ;-;",
    "photo": null,
    "scene": {
@@ -5330,7 +5246,7 @@
    }
   },
   {
-   "n": 62,
+   "n": 61,
    "text": "I love you cause you are the best matcha frother I know",
    "photo": null,
    "scene": {
@@ -5443,7 +5359,7 @@
    }
   },
   {
-   "n": 63,
+   "n": 62,
    "text": "I love you cause you can eat chicken all days of the week",
    "photo": null,
    "scene": {
@@ -5588,7 +5504,7 @@
    }
   },
   {
-   "n": 64,
+   "n": 63,
    "text": "I love how you always give me last bite of your food",
    "photo": null,
    "scene": {
@@ -5691,7 +5607,7 @@
    }
   },
   {
-   "n": 65,
+   "n": 64,
    "text": "I love how you have also become deal paglu, best deal chahiye!",
    "photo": null,
    "scene": {
@@ -5880,7 +5796,7 @@
    }
   },
   {
-   "n": 66,
+   "n": 65,
    "text": "I love you how you dont waste any food while cutting and utilise everything of stuff",
    "photo": null,
    "scene": {
@@ -5997,7 +5913,7 @@
    }
   },
   {
-   "n": 67,
+   "n": 66,
    "text": "I love you how you make all eating items last, do ya teen part main khaatay tum",
    "photo": null,
    "scene": {
@@ -6164,7 +6080,7 @@
    }
   },
   {
-   "n": 68,
+   "n": 67,
    "text": "I love you cause you introduce me to new movies",
    "photo": null,
    "scene": {
@@ -6222,7 +6138,7 @@
    }
   },
   {
-   "n": 69,
+   "n": 68,
    "text": "I love watching movies with you",
    "photo": null,
    "scene": {
@@ -6281,7 +6197,7 @@
    }
   },
   {
-   "n": 70,
+   "n": 69,
    "text": "I love you cause you try to make me reader (book reader)",
    "photo": null,
    "scene": {
@@ -6340,7 +6256,7 @@
    }
   },
   {
-   "n": 71,
+   "n": 70,
    "text": "I love you cause you are a desi girl",
    "photo": null,
    "scene": {
@@ -6405,7 +6321,7 @@
    }
   },
   {
-   "n": 72,
+   "n": 71,
    "text": "I love you cause you also love your family",
    "photo": null,
    "scene": {
@@ -6476,7 +6392,7 @@
    }
   },
   {
-   "n": 73,
+   "n": 72,
    "text": "I love about the way you talk about me to your friends",
    "photo": null,
    "scene": {
@@ -6529,7 +6445,7 @@
    }
   },
   {
-   "n": 74,
+   "n": 73,
    "text": "I love you cause when someone asks me about you, I always feel grateful and happy that you love me",
    "photo": null,
    "scene": {
@@ -6596,7 +6512,7 @@
    }
   },
   {
-   "n": 75,
+   "n": 74,
    "text": "I love you cause I love how your eyes and face sparkle when you are getting gifts for people",
    "photo": null,
    "scene": {
@@ -6656,480 +6572,7 @@
    }
   },
   {
-   "n": 76,
-   "text": "I love how we ride scooters together, babdus on scooters vroom vroom",
-   "photo": null,
-   "scene": {
-    "bg": "sky",
-    "hero": "🛵",
-    "actors": [
-     {
-      "e": "🛵",
-      "x": 0,
-      "y": 66,
-      "s": 2.8,
-      "m": {
-       "kf": [
-        {
-         "x": -18,
-         "y": 66
-        },
-        {
-         "x": 118,
-         "y": 66
-        }
-       ],
-       "d": 2800,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "😆",
-      "x": 0,
-      "y": 55,
-      "s": 1.3,
-      "m": {
-       "kf": [
-        {
-         "x": -22,
-         "y": 55
-        },
-        {
-         "x": 114,
-         "y": 55
-        }
-       ],
-       "d": 2800,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "😆",
-      "x": 0,
-      "y": 55,
-      "s": 1.3,
-      "m": {
-       "kf": [
-        {
-         "x": -14,
-         "y": 55
-        },
-        {
-         "x": 122,
-         "y": 55
-        }
-       ],
-       "d": 2800,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "💨",
-      "x": 0,
-      "y": 70,
-      "s": 1.4,
-      "m": {
-       "kf": [
-        {
-         "x": -34,
-         "y": 70
-        },
-        {
-         "x": 98,
-         "y": 70
-        }
-       ],
-       "d": 2800,
-       "ease": "linear",
-       "delay": 0
-      }
-     }
-    ],
-    "fx": {
-     "k": "clouds",
-     "n": 3
-    },
-    "words": [
-     {
-      "t": "vroom vroom!",
-      "x": 62,
-      "y": 16,
-      "s": 1.2,
-      "a": "pop"
-     }
-    ],
-    "ground": [
-     "#8e9aaf",
-     26
-    ]
-   }
-  },
-  {
-   "n": 77,
-   "text": "I love you cause you are my full chalant passenger princess",
-   "photo": null,
-   "scene": {
-    "bg": "sky",
-    "hero": "👸",
-    "actors": [
-     {
-      "e": "🚗",
-      "x": 0,
-      "y": 70,
-      "s": 2.6,
-      "m": {
-       "kf": [
-        {
-         "x": -18,
-         "y": 70
-        },
-        {
-         "x": 118,
-         "y": 70
-        }
-       ],
-       "d": 3800,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "👸",
-      "x": 0,
-      "y": 59,
-      "s": 1.6,
-      "m": {
-       "kf": [
-        {
-         "x": -18,
-         "y": 59
-        },
-        {
-         "x": 118,
-         "y": 59
-        }
-       ],
-       "d": 3800,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "🎶",
-      "x": 30,
-      "y": 24,
-      "s": 1.4,
-      "a": "pop"
-     },
-     {
-      "e": "🌤️",
-      "x": 82,
-      "y": 20,
-      "s": 1.8,
-      "a": "float"
-     }
-    ],
-    "fx": {
-     "k": "clouds",
-     "n": 3
-    },
-    "words": [
-     {
-      "t": "passenger princess",
-      "x": 50,
-      "y": 91,
-      "s": 0.95,
-      "a": "pop"
-     }
-    ],
-    "ground": [
-     "#8e9aaf",
-     24
-    ]
-   }
-  },
-  {
-   "n": 78,
-   "text": "I love that we take same bus somedays  to go to office",
-   "photo": null,
-   "scene": {
-    "bg": "sky",
-    "hero": "🚌",
-    "actors": [
-     {
-      "e": "🚌",
-      "x": 50,
-      "y": 64,
-      "s": 3.6,
-      "m": {
-       "kf": [
-        {
-         "x": 50,
-         "y": 64
-        },
-        {
-         "x": 50,
-         "y": 65.5
-        },
-        {
-         "x": 50,
-         "y": 64
-        }
-       ],
-       "d": 520,
-       "alt": false,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "🙂",
-      "x": 44,
-      "y": 52,
-      "s": 1.1
-     },
-     {
-      "e": "😊",
-      "x": 56,
-      "y": 52,
-      "s": 1.1
-     },
-     {
-      "e": "🌳",
-      "x": 0,
-      "y": 72,
-      "s": 2.0,
-      "m": {
-       "kf": [
-        {
-         "x": 118,
-         "y": 72
-        },
-        {
-         "x": -18,
-         "y": 72
-        }
-       ],
-       "d": 3000,
-       "ease": "linear",
-       "delay": 0
-      }
-     },
-     {
-      "e": "🌳",
-      "x": 0,
-      "y": 72,
-      "s": 2.0,
-      "m": {
-       "kf": [
-        {
-         "x": 118,
-         "y": 72
-        },
-        {
-         "x": -18,
-         "y": 72
-        }
-       ],
-       "d": 3000,
-       "ease": "linear",
-       "delay": 1500
-      }
-     },
-     {
-      "e": "🏢",
-      "x": 0,
-      "y": 52,
-      "s": 2.2,
-      "m": {
-       "kf": [
-        {
-         "x": 118,
-         "y": 52
-        },
-        {
-         "x": -18,
-         "y": 52
-        }
-       ],
-       "d": 6000,
-       "ease": "linear",
-       "delay": 800
-      }
-     },
-     {
-      "e": "☁️",
-      "x": 70,
-      "y": 16,
-      "s": 1.8,
-      "a": "float"
-     }
-    ],
-    "words": [
-     {
-      "t": "same bus today?",
-      "x": 50,
-      "y": 91,
-      "s": 0.95,
-      "a": "pop",
-      "style": "bubble"
-     }
-    ],
-    "ground": [
-     "#8e9aaf",
-     18
-    ]
-   }
-  },
-  {
-   "n": 79,
-   "text": "I love how we work at the same place",
-   "photo": null,
-   "scene": {
-    "bg": "sky",
-    "hero": "💼",
-    "actors": [
-     {
-      "e": "🏢",
-      "x": 50,
-      "y": 38,
-      "s": 3.6,
-      "a": "breathe"
-     },
-     {
-      "e": "🧑‍💻",
-      "x": 26,
-      "y": 76,
-      "s": 1.9,
-      "a": "bounce"
-     },
-     {
-      "e": "👩‍💻",
-      "x": 74,
-      "y": 76,
-      "s": 1.9,
-      "a": "bounce",
-      "ad": 0.5
-     },
-     {
-      "e": "💞",
-      "x": 50,
-      "y": 78,
-      "s": 1.3,
-      "m": {
-       "kf": [
-        {
-         "x": 32,
-         "y": 78
-        },
-        {
-         "x": 68,
-         "y": 78
-        }
-       ],
-       "d": 1800,
-       "alt": true,
-       "ease": "ease-in-out",
-       "delay": 0
-      }
-     },
-     {
-      "e": "☕",
-      "x": 50,
-      "y": 90,
-      "s": 1.1,
-      "a": "float"
-     }
-    ],
-    "words": [
-     {
-      "t": "9 to 5, but with you",
-      "x": 50,
-      "y": 14,
-      "s": 0.85,
-      "a": "fade"
-     }
-    ]
-   }
-  },
-  {
-   "n": 80,
-   "text": "I love you cause you took me too Din Tai Fung (are u DTF :) )",
-   "photo": null,
-   "scene": {
-    "bg": "warm",
-    "hero": "🥟",
-    "actors": [
-     {
-      "e": "🧺",
-      "x": 52,
-      "y": 74,
-      "s": 3.0
-     },
-     {
-      "e": "🥟",
-      "x": 52,
-      "y": 56,
-      "s": 3.0,
-      "a": "bounce"
-     },
-     {
-      "e": "🥢",
-      "x": 76,
-      "y": 40,
-      "s": 2.2,
-      "m": {
-       "kf": [
-        {
-         "x": 76,
-         "y": 54
-        },
-        {
-         "x": 64,
-         "y": 36
-        }
-       ],
-       "d": 1700,
-       "alt": true,
-       "ease": "ease-in-out",
-       "delay": 0
-      }
-     },
-     {
-      "e": "😏",
-      "x": 20,
-      "y": 40,
-      "s": 2.2,
-      "a": "pulse"
-     }
-    ],
-    "fx": {
-     "k": "steam"
-    },
-    "words": [
-     {
-      "t": "DTF?",
-      "x": 20,
-      "y": 16,
-      "s": 1.2,
-      "a": "pop"
-     },
-     {
-      "t": "😉",
-      "x": 34,
-      "y": 20,
-      "s": 1.0,
-      "a": "pop",
-      "ad": 0.6
-     }
-    ]
-   }
-  },
-  {
-   "n": 81,
+   "n": 75,
    "text": "I love you cause I love the way you smile or are happy when you see me",
    "photo": null,
    "scene": {
@@ -7279,7 +6722,7 @@
    }
   },
   {
-   "n": 82,
+   "n": 76,
    "text": "I love that your smile is too kind and it lights up my world",
    "photo": null,
    "scene": {
@@ -7354,7 +6797,7 @@
    }
   },
   {
-   "n": 83,
+   "n": 77,
    "text": "I love how you can make my bad days better",
    "photo": null,
    "scene": {
@@ -7597,7 +7040,7 @@
    }
   },
   {
-   "n": 84,
+   "n": 78,
    "text": "I love celebrating your little wins",
    "photo": null,
    "scene": {
@@ -7665,7 +7108,7 @@
    }
   },
   {
-   "n": 85,
+   "n": 79,
    "text": "I love you cause you console me when I cry",
    "photo": null,
    "scene": {
@@ -7778,7 +7221,7 @@
    }
   },
   {
-   "n": 86,
+   "n": 80,
    "text": "I love the comfort you give me",
    "photo": null,
    "scene": {
@@ -7841,7 +7284,7 @@
    }
   },
   {
-   "n": 87,
+   "n": 81,
    "text": "I love all  your imperfections, not there are any",
    "photo": null,
    "scene": {
@@ -7945,7 +7388,7 @@
    }
   },
   {
-   "n": 88,
+   "n": 82,
    "text": "I love that you do no comparison, unlike me ;-;",
    "photo": null,
    "scene": {
@@ -8020,7 +7463,7 @@
    }
   },
   {
-   "n": 89,
+   "n": 83,
    "text": "I love you want to spend time with me always before sleeping",
    "photo": null,
    "scene": {
@@ -8079,7 +7522,7 @@
    }
   },
   {
-   "n": 90,
+   "n": 84,
    "text": "I love you cause you keep me warm when I am cold (I mean ur bubu)",
    "photo": null,
    "scene": {
@@ -8138,7 +7581,7 @@
    }
   },
   {
-   "n": 91,
+   "n": 85,
    "text": "I love you cause you know you will be chaddarless by morning, still you share your chaddar with me",
    "photo": null,
    "scene": {
@@ -8269,7 +7712,7 @@
    }
   },
   {
-   "n": 92,
+   "n": 86,
    "text": "I love you that i can be small spoon with you and you cuddle and sleep with me",
    "photo": null,
    "scene": {
@@ -8340,7 +7783,7 @@
    }
   },
   {
-   "n": 93,
+   "n": 87,
    "text": "I love you cause I like the way you do kissie pissie to me (mereko bhi participate karnay)",
    "photo": null,
    "scene": {
@@ -8430,7 +7873,7 @@
    }
   },
   {
-   "n": 94,
+   "n": 88,
    "text": "I love that you say tera mera shaadi fix hain re babdu mazaak main bhi",
    "photo": null,
    "scene": {
@@ -8496,71 +7939,7 @@
    }
   },
   {
-   "n": 95,
-   "text": "I love that you are my moon",
-   "photo": null,
-   "scene": {
-    "bg": "night",
-    "hero": "🌙",
-    "actors": [
-     {
-      "e": "🌙",
-      "x": 50,
-      "y": 38,
-      "s": 4.4,
-      "a": "sway"
-     },
-     {
-      "e": "🐧",
-      "x": 50,
-      "y": 80,
-      "s": 2.2,
-      "a": "look"
-     },
-     {
-      "e": "⭐",
-      "x": 18,
-      "y": 22,
-      "s": 1.2,
-      "a": "pulse"
-     },
-     {
-      "e": "⭐",
-      "x": 84,
-      "y": 30,
-      "s": 1.0,
-      "a": "pulse",
-      "ad": 0.7
-     },
-     {
-      "e": "✨",
-      "x": 74,
-      "y": 16,
-      "s": 1.0,
-      "a": "pulse",
-      "ad": 0.3
-     }
-    ],
-    "fx": {
-     "k": "stars"
-    },
-    "words": [
-     {
-      "t": "my moon",
-      "x": 50,
-      "y": 12,
-      "s": 1.1,
-      "a": "fade"
-     }
-    ],
-    "ground": [
-     "#e8f3ff",
-     18
-    ]
-   }
-  },
-  {
-   "n": 96,
+   "n": 89,
    "text": "I love the way my heart feels about you",
    "photo": null,
    "scene": {
@@ -8772,7 +8151,79 @@
    }
   },
   {
-   "n": 97,
+   "n": 90,
+   "text": "I love you cause you never give up on me",
+   "photo": null,
+   "scene": {
+    "bg": "sunrise",
+    "hero": "🌅",
+    "actors": [
+     {
+      "e": "🌅",
+      "x": 50,
+      "y": 70,
+      "s": 5.2,
+      "m": {
+       "kf": [
+        {
+         "y": 82
+        },
+        {
+         "y": 64
+        }
+       ],
+       "d": 6000,
+       "alt": true,
+       "ease": "ease-in-out"
+      }
+     },
+     {
+      "e": "🤝",
+      "x": 50,
+      "y": 56,
+      "s": 2.5,
+      "a": "pulse"
+     },
+     {
+      "e": "💖",
+      "x": 50,
+      "y": 26,
+      "s": 1.6,
+      "a": "beat"
+     },
+     {
+      "e": "✨",
+      "x": 20,
+      "y": 30,
+      "s": 1.2,
+      "a": "pulse"
+     },
+     {
+      "e": "✨",
+      "x": 80,
+      "y": 36,
+      "s": 1.1,
+      "a": "pulse",
+      "ad": 0.6
+     }
+    ],
+    "fx": {
+     "k": "sparkle",
+     "n": 6
+    },
+    "words": [
+     {
+      "t": "still here",
+      "x": 50,
+      "y": 91,
+      "s": 1.0,
+      "a": "fade"
+     }
+    ]
+   }
+  },
+  {
+   "n": 91,
    "text": "I love you cause you love me more than I love you",
    "photo": null,
    "scene": {
@@ -8862,7 +8313,7 @@
    }
   },
   {
-   "n": 98,
+   "n": 92,
    "text": "I love you cause you love me with your whole heart",
    "photo": null,
    "scene": {
@@ -8966,7 +8417,7 @@
    }
   },
   {
-   "n": 99,
+   "n": 93,
    "text": "I love you cause with you, I can just be myself",
    "photo": null,
    "scene": {
@@ -9045,7 +8496,7 @@
    }
   },
   {
-   "n": 100,
+   "n": 94,
    "text": "I love you cause loving you comes so naturally",
    "photo": null,
    "scene": {
@@ -9181,7 +8632,7 @@
    }
   },
   {
-   "n": 101,
+   "n": 95,
    "text": "I love you cause loving you doesnt feel like a todo list in my day to day, it just happens naturally",
    "photo": null,
    "scene": {
@@ -9279,7 +8730,7 @@
    }
   },
   {
-   "n": 102,
+   "n": 96,
    "text": "I love you cause because I cannot fathom my life without you",
    "photo": null,
    "scene": {
@@ -9405,7 +8856,7 @@
    }
   },
   {
-   "n": 103,
+   "n": 97,
    "text": "I love you cause because without you my life is just boooring",
    "photo": null,
    "scene": {
@@ -9647,7 +9098,7 @@
    }
   },
   {
-   "n": 104,
+   "n": 98,
    "text": "I love that how we dont sleep after fighting before resolving",
    "photo": null,
    "scene": {
@@ -9869,7 +9320,7 @@
    }
   },
   {
-   "n": 105,
+   "n": 99,
    "text": "I love that I know your suffering from success photo",
    "photo": null,
    "scene": {
@@ -9927,7 +9378,7 @@
    }
   },
   {
-   "n": 106,
+   "n": 100,
    "text": "I love your clean chit",
    "photo": null,
    "scene": {
@@ -9986,7 +9437,289 @@
    }
   },
   {
-   "n": 107,
+   "n": 101,
+   "text": "I love how you explain me card games, even when you know I am gonna forget immediately",
+   "photo": null,
+   "scene": {
+    "bg": "warm",
+    "hero": "🃏",
+    "actors": [
+     {
+      "e": "😊",
+      "x": 24,
+      "y": 58,
+      "s": 2.6,
+      "a": "nod"
+     },
+     {
+      "e": "🃏",
+      "x": 50,
+      "y": 38,
+      "s": 2.4,
+      "a": "float"
+     },
+     {
+      "e": "♠️",
+      "x": 40,
+      "y": 78,
+      "s": 1.4,
+      "a": "bounce"
+     },
+     {
+      "e": "♥️",
+      "x": 52,
+      "y": 80,
+      "s": 1.4,
+      "a": "bounce",
+      "ad": 0.2
+     },
+     {
+      "e": "♦️",
+      "x": 64,
+      "y": 78,
+      "s": 1.4,
+      "a": "bounce",
+      "ad": 0.4
+     },
+     {
+      "e": "🤔",
+      "x": 78,
+      "y": 58,
+      "s": 2.6,
+      "a": "sway"
+     },
+     {
+      "e": "🧠",
+      "x": 78,
+      "y": 28,
+      "s": 1.6,
+      "m": {
+       "kf": [
+        {
+         "o": 1,
+         "t": 0
+        },
+        {
+         "o": 1,
+         "t": 0.3
+        },
+        {
+         "o": 0,
+         "t": 0.6
+        },
+        {
+         "o": 0,
+         "t": 0.9
+        },
+        {
+         "o": 1,
+         "t": 1
+        }
+       ],
+       "d": 4000
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": "…wait, how do I play?",
+      "x": 50,
+      "y": 92,
+      "s": 0.82,
+      "a": "pop",
+      "style": "bubble"
+     }
+    ]
+   }
+  },
+  {
+   "n": 102,
+   "text": "I love that you explain such hard math and stats concepts to me from work like its ez pz, my smarty pants",
+   "photo": null,
+   "scene": {
+    "bg": "sky",
+    "hero": "📊",
+    "actors": [
+     {
+      "e": "🤓",
+      "x": 24,
+      "y": 62,
+      "s": 2.6,
+      "a": "nod"
+     },
+     {
+      "e": "📊",
+      "x": 62,
+      "y": 40,
+      "s": 2.8,
+      "a": "float"
+     },
+     {
+      "e": "📈",
+      "x": 80,
+      "y": 72,
+      "s": 1.8,
+      "a": "bounce"
+     },
+     {
+      "e": "➗",
+      "x": 84,
+      "y": 20,
+      "s": 1.5,
+      "a": "spin"
+     },
+     {
+      "e": "🧠",
+      "x": 40,
+      "y": 24,
+      "s": 1.6,
+      "a": "pulse"
+     },
+     {
+      "e": "😎",
+      "x": 22,
+      "y": 26,
+      "s": 1.3,
+      "a": "wiggle"
+     }
+    ],
+    "fx": {
+     "k": "sparkle",
+     "n": 6
+    },
+    "words": [
+     {
+      "t": "ez pz!",
+      "x": 40,
+      "y": 88,
+      "s": 1.2,
+      "a": "pop",
+      "style": "bubble"
+     },
+     {
+      "t": "smarty pants",
+      "x": 78,
+      "y": 92,
+      "s": 0.8,
+      "a": "fade"
+     }
+    ]
+   }
+  },
+  {
+   "n": 103,
+   "text": "I love that you go out of your comfort zone to do things rushed for me and do bhaag daud",
+   "photo": null,
+   "scene": {
+    "bg": "sunny",
+    "hero": "🏃‍♀️",
+    "actors": [
+     {
+      "e": "🏃‍♀️",
+      "x": 0,
+      "y": 66,
+      "s": 2.6,
+      "m": {
+       "kf": [
+        {
+         "x": -18,
+         "y": 66
+        },
+        {
+         "x": 118,
+         "y": 66
+        }
+       ],
+       "d": 2400,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "🎁",
+      "x": 0,
+      "y": 58,
+      "s": 1.3,
+      "m": {
+       "kf": [
+        {
+         "x": -18,
+         "y": 58
+        },
+        {
+         "x": 118,
+         "y": 58
+        }
+       ],
+       "d": 2400,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "💨",
+      "x": 0,
+      "y": 70,
+      "s": 1.4,
+      "m": {
+       "kf": [
+        {
+         "x": -34,
+         "y": 70
+        },
+        {
+         "x": 102,
+         "y": 70
+        }
+       ],
+       "d": 2400,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "⏱️",
+      "x": 18,
+      "y": 20,
+      "s": 1.8,
+      "a": "shake"
+     },
+     {
+      "e": "🥹",
+      "x": 90,
+      "y": 62,
+      "s": 2.2,
+      "a": "bounce"
+     },
+     {
+      "e": "💦",
+      "x": 40,
+      "y": 40,
+      "s": 1.0,
+      "a": "float"
+     }
+    ],
+    "fx": {
+     "k": "clouds",
+     "n": 3
+    },
+    "words": [
+     {
+      "t": "bhaag daud!",
+      "x": 52,
+      "y": 14,
+      "s": 1.3,
+      "a": "pop"
+     }
+    ],
+    "ground": [
+     "#ffe9c8",
+     20
+    ]
+   }
+  },
+  {
+   "n": 104,
    "text": "I love your kaali kaali ankhen, tururu tururu",
    "photo": null,
    "scene": {
@@ -10044,95 +9777,162 @@
    }
   },
   {
-   "n": 108,
-   "text": "I love the little things you notice about me, like naku nikalne ka acting karta tum mera and mundi katak katak karne wala bhi",
+   "n": 105,
+   "text": "I love you cause you always support me and push me to be the best person I can",
    "photo": null,
    "scene": {
-    "bg": "sky",
-    "hero": "🧐",
+    "bg": "sunrise",
+    "hero": "🧗‍♀️",
     "actors": [
      {
-      "e": "🧐",
-      "x": 22,
-      "y": 58,
-      "s": 2.7,
-      "a": "look"
+      "e": "⛰️",
+      "x": 64,
+      "y": 52,
+      "s": 4.4
      },
      {
-      "e": "🔍",
-      "x": 38,
-      "y": 34,
-      "s": 1.7,
+      "e": "🚩",
+      "x": 71,
+      "y": 25,
+      "s": 1.4,
       "a": "sway"
      },
      {
-      "e": "😬",
-      "x": 72,
-      "y": 58,
-      "s": 2.8,
+      "e": "🧗‍♀️",
+      "x": 30,
+      "y": 78,
+      "s": 1.8,
       "m": {
        "kf": [
         {
-         "r": -18
+         "x": 32,
+         "y": 80
         },
         {
-         "r": 18
-        },
-        {
-         "r": -18,
-         "t": 0.5
-        },
-        {
-         "r": 0
+         "x": 62,
+         "y": 36
         }
        ],
-       "d": 1100,
-       "ease": "ease-in-out"
+       "d": 4400,
+       "alt": true,
+       "ease": "ease-in-out",
+       "delay": 0
       }
      },
      {
-      "e": "👃",
-      "x": 74,
-      "y": 24,
-      "s": 1.4,
-      "a": "wiggle"
-     },
-     {
-      "e": "🤏",
-      "x": 84,
-      "y": 30,
-      "s": 1.2,
-      "a": "wiggle",
-      "ad": 0.3
-     },
-     {
-      "e": "💞",
-      "x": 48,
+      "e": "🙌",
+      "x": 20,
       "y": 80,
-      "s": 1.3,
-      "a": "float"
+      "s": 1.8,
+      "a": "bounce"
+     },
+     {
+      "e": "📣",
+      "x": 86,
+      "y": 80,
+      "s": 1.5,
+      "a": "shake"
      }
     ],
+    "fx": {
+     "k": "sparkle"
+    },
     "words": [
      {
-      "t": "katak katak!",
-      "x": 74,
-      "y": 82,
-      "s": 1.0,
-      "a": "pop"
-     },
-     {
-      "t": "noticed 👀",
-      "x": 26,
+      "t": "you got this!",
+      "x": 30,
       "y": 14,
-      "s": 0.9,
-      "a": "fade"
+      "s": 1.15,
+      "a": "pop"
      }
+    ],
+    "ground": [
+     "#fff0dc",
+     20
     ]
    }
   },
   {
-   "n": 109,
+   "n": 106,
+   "text": "I love how you come to support in my every new or big thing",
+   "photo": null,
+   "scene": {
+    "bg": "sunny",
+    "hero": "🚀",
+    "actors": [
+     {
+      "e": "🚀",
+      "x": 50,
+      "y": 70,
+      "s": 2.6,
+      "m": {
+       "kf": [
+        {
+         "x": 50,
+         "y": 78
+        },
+        {
+         "x": 50,
+         "y": 24
+        }
+       ],
+       "d": 3200,
+       "alt": false,
+       "ease": "ease-in",
+       "delay": 0
+      }
+     },
+     {
+      "e": "👏",
+      "x": 22,
+      "y": 80,
+      "s": 1.9,
+      "a": "bounce"
+     },
+     {
+      "e": "📣",
+      "x": 80,
+      "y": 80,
+      "s": 1.8,
+      "a": "shake"
+     },
+     {
+      "e": "🙋‍♀️",
+      "x": 50,
+      "y": 82,
+      "s": 2.0,
+      "a": "bounce",
+      "ad": 0.3
+     },
+     {
+      "e": "⭐",
+      "x": 20,
+      "y": 24,
+      "s": 1.3,
+      "a": "pulse"
+     }
+    ],
+    "fx": {
+     "k": "confetti",
+     "n": 12
+    },
+    "words": [
+     {
+      "t": "front row!",
+      "x": 50,
+      "y": 12,
+      "s": 1.1,
+      "a": "pop"
+     }
+    ],
+    "ground": [
+     "#ffe9c8",
+     16
+    ]
+   }
+  },
+  {
+   "n": 107,
    "text": "I love you cause you are very understanding",
    "photo": null,
    "scene": {
@@ -10241,6 +10041,206 @@
       "x": 50,
       "y": 91,
       "s": 1.0,
+      "a": "fade"
+     }
+    ]
+   }
+  },
+  {
+   "n": 108,
+   "text": "I love how we ride scooters together, babdus on scooters vroom vroom",
+   "photo": null,
+   "scene": {
+    "bg": "sky",
+    "hero": "🛵",
+    "actors": [
+     {
+      "e": "🛵",
+      "x": 0,
+      "y": 66,
+      "s": 2.8,
+      "m": {
+       "kf": [
+        {
+         "x": -18,
+         "y": 66
+        },
+        {
+         "x": 118,
+         "y": 66
+        }
+       ],
+       "d": 2800,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "😆",
+      "x": 0,
+      "y": 55,
+      "s": 1.3,
+      "m": {
+       "kf": [
+        {
+         "x": -22,
+         "y": 55
+        },
+        {
+         "x": 114,
+         "y": 55
+        }
+       ],
+       "d": 2800,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "😆",
+      "x": 0,
+      "y": 55,
+      "s": 1.3,
+      "m": {
+       "kf": [
+        {
+         "x": -14,
+         "y": 55
+        },
+        {
+         "x": 122,
+         "y": 55
+        }
+       ],
+       "d": 2800,
+       "ease": "linear",
+       "delay": 0
+      }
+     },
+     {
+      "e": "💨",
+      "x": 0,
+      "y": 70,
+      "s": 1.4,
+      "m": {
+       "kf": [
+        {
+         "x": -34,
+         "y": 70
+        },
+        {
+         "x": 98,
+         "y": 70
+        }
+       ],
+       "d": 2800,
+       "ease": "linear",
+       "delay": 0
+      }
+     }
+    ],
+    "fx": {
+     "k": "clouds",
+     "n": 3
+    },
+    "words": [
+     {
+      "t": "vroom vroom!",
+      "x": 62,
+      "y": 16,
+      "s": 1.2,
+      "a": "pop"
+     }
+    ],
+    "ground": [
+     "#8e9aaf",
+     26
+    ]
+   }
+  },
+  {
+   "n": 109,
+   "text": "I love the little things you notice about me, like naku nikalne ka acting karta tum mera and mundi katak katak karne wala bhi",
+   "photo": null,
+   "scene": {
+    "bg": "sky",
+    "hero": "🧐",
+    "actors": [
+     {
+      "e": "🧐",
+      "x": 22,
+      "y": 58,
+      "s": 2.7,
+      "a": "look"
+     },
+     {
+      "e": "🔍",
+      "x": 38,
+      "y": 34,
+      "s": 1.7,
+      "a": "sway"
+     },
+     {
+      "e": "😬",
+      "x": 72,
+      "y": 58,
+      "s": 2.8,
+      "m": {
+       "kf": [
+        {
+         "r": -18
+        },
+        {
+         "r": 18
+        },
+        {
+         "r": -18,
+         "t": 0.5
+        },
+        {
+         "r": 0
+        }
+       ],
+       "d": 1100,
+       "ease": "ease-in-out"
+      }
+     },
+     {
+      "e": "👃",
+      "x": 74,
+      "y": 24,
+      "s": 1.4,
+      "a": "wiggle"
+     },
+     {
+      "e": "🤏",
+      "x": 84,
+      "y": 30,
+      "s": 1.2,
+      "a": "wiggle",
+      "ad": 0.3
+     },
+     {
+      "e": "💞",
+      "x": 48,
+      "y": 80,
+      "s": 1.3,
+      "a": "float"
+     }
+    ],
+    "words": [
+     {
+      "t": "katak katak!",
+      "x": 74,
+      "y": 82,
+      "s": 1.0,
+      "a": "pop"
+     },
+     {
+      "t": "noticed 👀",
+      "x": 26,
+      "y": 14,
+      "s": 0.9,
       "a": "fade"
      }
     ]

@@ -1,14 +1,12 @@
-import { Hurdles } from './hurdles.js';
+import { Bus } from './bus.js';
 import { Canoe } from './canoe.js';
-import { Climb } from './climb.js';
-import { Drive } from './drive.js';
+import { Scooter } from './scooter.js';
 
 export function createMiniGame(id, env) {
   switch (id) {
-    case 'hurdles': return new Hurdles(env);
+    case 'bus': return new Bus(env);
     case 'canoe': return new Canoe(env);
-    case 'climb': return new Climb(env);
-    case 'drive': return new Drive(env);
+    case 'scooter': return new Scooter(env);
     default: throw new Error('unknown mini-game ' + id);
   }
 }
